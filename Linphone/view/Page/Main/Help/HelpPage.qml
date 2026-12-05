@@ -155,6 +155,8 @@ AbstractMainPage {
 			}
 			HelpIconLabelButton {
 				Layout.fillWidth: true
+				// CallnFax: translation contribution link hidden
+				visible: false
 				iconSource: AppIcons.world
 				isLink: true
 				titleLineCount: 2

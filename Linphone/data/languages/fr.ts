@@ -7883,7 +7883,7 @@ Error in the chat</extracomment>
         <location filename="../../view/Page/Main/Start/WelcomePage.qml" line="88"/>
         <source>welcome_page_1_message</source>
         <extracomment>&quot;Une application de communication &lt;b&gt;sécurisée&lt;/b&gt;,&lt;br&gt; &lt;b&gt;open source&lt;/b&gt; et &lt;b&gt;française&lt;/b&gt;.&quot;</extracomment>
-        <translation>Une application de communication &lt;b&gt;sécurisée&lt;/b&gt;,&lt;br&gt; &lt;b&gt;open source&lt;/b&gt; et &lt;b&gt;française&lt;/b&gt;.</translation>
+        <translation>Des appels, de la vidéo et de la messagerie sécurisés pour votre entreprise et votre famille.</translation>
     </message>
     <message>
         <location filename="../../view/Page/Main/Start/WelcomePage.qml" line="90"/>
@@ -7895,7 +7895,7 @@ Error in the chat</extracomment>
         <location filename="../../view/Page/Main/Start/WelcomePage.qml" line="92"/>
         <source>welcome_page_2_message</source>
         <extracomment>&quot;Vos communications sont en sécurité grâce aux &lt;br&gt;&lt;b&gt;Chiffrement de bout en bout&lt;/b&gt;.&quot;</extracomment>
-        <translation>Vos communications sont en sécurité grâce aux &lt;br&gt;&lt;b&gt;Chiffrement de bout en bout&lt;/b&gt;.</translation>
+        <translation>Vos appels sont chiffrés de votre appareil jusqu’au réseau CallnFax.</translation>
     </message>
     <message>
         <location filename="../../view/Page/Main/Start/WelcomePage.qml" line="94"/>
@@ -7907,7 +7907,7 @@ Error in the chat</extracomment>
         <location filename="../../view/Page/Main/Start/WelcomePage.qml" line="96"/>
         <source>welcome_page_3_message</source>
         <extracomment>&quot;Une application open source et un &lt;b&gt;service gratuit&lt;/b&gt; &lt;br&gt;depuis &lt;b&gt;2001&lt;/b&gt;&quot;</extracomment>
-        <translation>Une application open source et un &lt;b&gt;service gratuit&lt;/b&gt; &lt;br&gt;depuis &lt;b&gt;2001&lt;/b&gt;</translation>
+        <translation>Basé sur une technologie open source. Au service de nos clients depuis 2008.</translation>
     </message>
     <message>
         <location filename="../../view/Page/Main/Start/WelcomePage.qml" line="131"/>

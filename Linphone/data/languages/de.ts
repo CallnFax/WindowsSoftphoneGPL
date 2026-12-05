@@ -7999,7 +7999,7 @@ Error in the chat</extracomment>
         <location filename="../../view/Page/Main/Start/WelcomePage.qml" line="37"/>
         <source>welcome_page_subtitle</source>
         <extracomment>&quot;sur %1&quot;</extracomment>
-        <translation>auf %1</translation>
+        <translation>bei %1</translation>
     </message>
     <message>
         <location filename="../../view/Page/Main/Start/WelcomePage.qml" line="54"/>
@@ -8011,7 +8011,7 @@ Error in the chat</extracomment>
         <location filename="../../view/Page/Main/Start/WelcomePage.qml" line="88"/>
         <source>welcome_page_1_message</source>
         <extracomment>&quot;Une application de communication &lt;b&gt;sécurisée&lt;/b&gt;,&lt;br&gt; &lt;b&gt;open source&lt;/b&gt; et &lt;b&gt;française&lt;/b&gt;.&quot;</extracomment>
-        <translation>Eine &lt;b&gt;französische&lt;/b&gt;,&lt;br&gt; &lt;b&gt;sichere&lt;/b&gt; &lt;b&gt;Open-Source&lt;/b&gt; Kommunikationsanwendung.</translation>
+        <translation>Sichere Anrufe, Videos und Nachrichten für Ihr Unternehmen und Ihre Familie.</translation>
     </message>
     <message>
         <location filename="../../view/Page/Main/Start/WelcomePage.qml" line="90"/>
@@ -8023,7 +8023,7 @@ Error in the chat</extracomment>
         <location filename="../../view/Page/Main/Start/WelcomePage.qml" line="92"/>
         <source>welcome_page_2_message</source>
         <extracomment>&quot;Vos communications sont en sécurité grâce aux &lt;br&gt;&lt;b&gt;Chiffrement de bout en bout&lt;/b&gt;.&quot;</extracomment>
-        <translation>Ihre Kommunikation ist dank &lt;br&gt;&lt;b&gt;Ende-zu-Ende-Verschlüsselung&lt;/b&gt; sicher.</translation>
+        <translation>Ihre Anrufe sind von Ihrem Gerät bis zum CallnFax-Netz verschlüsselt.</translation>
     </message>
     <message>
         <location filename="../../view/Page/Main/Start/WelcomePage.qml" line="94"/>
@@ -8035,7 +8035,7 @@ Error in the chat</extracomment>
         <location filename="../../view/Page/Main/Start/WelcomePage.qml" line="96"/>
         <source>welcome_page_3_message</source>
         <extracomment>&quot;Une application open source et un &lt;b&gt;service gratuit&lt;/b&gt; &lt;br&gt;depuis &lt;b&gt;2001&lt;/b&gt;&quot;</extracomment>
-        <translation>Eine Open-Source-Anwendung und ein &lt;b&gt;kostenloser Service&lt;/b&gt; &lt;br&gt;seit &lt;b&gt;2001&lt;/b&gt;</translation>
+        <translation>Auf Open-Source-Technologie aufgebaut. Für unsere Kunden da seit 2008.</translation>
     </message>
     <message>
         <location filename="../../view/Page/Main/Start/WelcomePage.qml" line="131"/>

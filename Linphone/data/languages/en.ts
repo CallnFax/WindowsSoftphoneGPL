@@ -7867,7 +7867,7 @@ Error in the chat</extracomment>
         <location filename="../../view/Page/Main/Start/WelcomePage.qml" line="37"/>
         <source>welcome_page_subtitle</source>
         <extracomment>&quot;sur %1&quot;</extracomment>
-        <translation>on %1</translation>
+        <translation>to %1</translation>
     </message>
     <message>
         <location filename="../../view/Page/Main/Start/WelcomePage.qml" line="54"/>
@@ -7879,7 +7879,7 @@ Error in the chat</extracomment>
         <location filename="../../view/Page/Main/Start/WelcomePage.qml" line="88"/>
         <source>welcome_page_1_message</source>
         <extracomment>&quot;Une application de communication &lt;b&gt;sécurisée&lt;/b&gt;,&lt;br&gt; &lt;b&gt;open source&lt;/b&gt; et &lt;b&gt;française&lt;/b&gt;.&quot;</extracomment>
-        <translation>A &lt;b&gt;secured&lt;/b&gt;,&lt;br&gt; &lt;b&gt;open source&lt;/b&gt; and &lt;b&gt;French&lt;/b&gt; communication application.</translation>
+        <translation>Secure calls, video and messaging for your business and your family.</translation>
     </message>
     <message>
         <location filename="../../view/Page/Main/Start/WelcomePage.qml" line="90"/>
@@ -7891,7 +7891,7 @@ Error in the chat</extracomment>
         <location filename="../../view/Page/Main/Start/WelcomePage.qml" line="92"/>
         <source>welcome_page_2_message</source>
         <extracomment>&quot;Vos communications sont en sécurité grâce aux &lt;br&gt;&lt;b&gt;Chiffrement de bout en bout&lt;/b&gt;.&quot;</extracomment>
-        <translation>Your communications are secure thanks to &lt;br&gt;&lt;b&gt;End-to-end encryption&lt;/b&gt;.</translation>
+        <translation>Your calls are encrypted from your device to the CallnFax network.</translation>
     </message>
     <message>
         <location filename="../../view/Page/Main/Start/WelcomePage.qml" line="94"/>
@@ -7903,7 +7903,7 @@ Error in the chat</extracomment>
         <location filename="../../view/Page/Main/Start/WelcomePage.qml" line="96"/>
         <source>welcome_page_3_message</source>
         <extracomment>&quot;Une application open source et un &lt;b&gt;service gratuit&lt;/b&gt; &lt;br&gt;depuis &lt;b&gt;2001&lt;/b&gt;&quot;</extracomment>
-        <translation>An open source application and a &lt;b&gt;free service&lt;/b&gt; &lt;br&gt;since &lt;b&gt;2001&lt;/b&gt;</translation>
+        <translation>Built on open-source technology. Serving customers since 2008.</translation>
     </message>
     <message>
         <location filename="../../view/Page/Main/Start/WelcomePage.qml" line="131"/>

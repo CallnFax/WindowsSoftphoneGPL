@@ -180,6 +180,8 @@ Rectangle {
 		}
 		Image {
 			id: bottomMountains
+			// CallnFax: the orange mountains band (Belledonne artwork) is hidden
+			visible: false
 			source: AppIcons.belledonne
 			fillMode: Image.Stretch
 			Layout.fillWidth: true
