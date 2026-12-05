@@ -360,7 +360,7 @@
     <message>
         <location filename="../../view/Page/Layout/Settings/AccountSettingsGeneralLayout.qml" line="280"/>
         <source>manage_account_delete_message</source>
-        <translation>Your account will be removed from this Linphone client, but you will remain connected on your other clients</translation>
+        <translation>Your account will be removed from this CallnFax client, but you will remain connected on your other clients</translation>
     </message>
     <message>
         <location filename="../../view/Page/Layout/Settings/AccountSettingsGeneralLayout.qml" line="300"/>
@@ -775,7 +775,7 @@
         <location filename="../../core/App.cpp" line="519"/>
         <source>info_popup_new_version_available_message</source>
         <extracomment>A new version of Linphone (%1) is available. %2</extracomment>
-        <translation>A new version of Linphone (%1) is available. %2</translation>
+        <translation>A new version of CallnFax (%1) is available. %2</translation>
     </message>
     <message>
         <location filename="../../core/App.cpp" line="527"/>
@@ -821,7 +821,7 @@
         <location filename="../../core/App.cpp" line="1254"/>
         <source>command_line_option_config_to_fetch</source>
         <extracomment>&quot;Specify the linphone configuration file to be fetched. It will be merged with the current configuration.&quot;</extracomment>
-        <translation>Specify the linphone configuration file to be fetched. It will be merged with the current configuration.</translation>
+        <translation>Specify the CallnFax configuration file to be fetched. It will be merged with the current configuration.</translation>
     </message>
     <message>
         <location filename="../../core/App.cpp" line="1256"/>
@@ -2212,7 +2212,7 @@
         <location filename="../../view/Page/Layout/Settings/CarddavSettingsLayout.qml" line="20"/>
         <source>settings_contacts_carddav_subtitle</source>
         <extracomment>&quot;Ajouter un carnet d’adresse CardDAV pour synchroniser vos contacts Linphone avec un carnet d’adresse tiers.&quot;</extracomment>
-        <translation>Add a CardDAV address book to sync your Linphone contacts with a third-party address book.</translation>
+        <translation>Add a CardDAV address book to sync your CallnFax contacts with a third-party address book.</translation>
     </message>
     <message>
         <location filename="../../view/Page/Layout/Settings/CarddavSettingsLayout.qml" line="32"/>
@@ -3853,7 +3853,7 @@ You are about to call &quot;%1&quot; do you want to continue?</translation>
     <message>
         <location filename="../../view/Page/Layout/Settings/ContactsSettingsLayout.qml" line="22"/>
         <source>settings_contacts_carddav_subtitle</source>
-        <translation>Add a CardDAV address book to sync your Linphone contacts with a third-party address book.</translation>
+        <translation>Add a CardDAV address book to sync your CallnFax contacts with a third-party address book.</translation>
     </message>
     <message>
         <location filename="../../view/Page/Layout/Settings/ContactsSettingsLayout.qml" line="42"/>
@@ -4676,6 +4676,16 @@ Expiration : %1</translation>
 <context>
     <name>HelpPage</name>
     <message>
+        <source>callnfax_about_based_on_linphone</source>
+        <extracomment>&quot;Based on Linphone by Belledonne Communications, GPLv3&quot;</extracomment>
+        <translation>Based on Linphone by Belledonne Communications, GPLv3</translation>
+    </message>
+    <message>
+        <source>callnfax_about_source_code_title</source>
+        <extracomment>&quot;Source code&quot;</extracomment>
+        <translation>Source code</translation>
+    </message>
+    <message>
         <location filename="../../view/Page/Main/Help/HelpPage.qml" line="153"/>
         <source>help_advanced_title</source>
         <translation>Advanced</translation>
@@ -4938,6 +4948,16 @@ Expiration : %1</translation>
 </context>
 <context>
     <name>LoginLayout</name>
+    <message>
+        <source>callnfax_about_based_on_linphone</source>
+        <extracomment>&quot;Based on Linphone by Belledonne Communications, GPLv3&quot;</extracomment>
+        <translation>Based on Linphone by Belledonne Communications, GPLv3</translation>
+    </message>
+    <message>
+        <source>callnfax_about_source_code_title</source>
+        <extracomment>&quot;Source code&quot;</extracomment>
+        <translation>Source code</translation>
+    </message>
     <message>
         <location filename="../../view/Page/Layout/Login/LoginLayout.qml" line="83"/>
         <location filename="../../view/Page/Layout/Login/LoginLayout.qml" line="147"/>
@@ -6898,7 +6918,7 @@ To enable them in a commercial project, please contact us.</translation>
         <location filename="../../view/Page/Form/Login/SIPLoginPage.qml" line="136"/>
         <source>assistant_third_party_sip_account_create_linphone_account</source>
         <extracomment>&quot;Créer un compte linphone&quot;</extracomment>
-        <translation>Create a linphone account</translation>
+        <translation>Create a CallnFax account</translation>
     </message>
     <message>
         <location filename="../../view/Page/Form/Login/SIPLoginPage.qml" line="148"/>
@@ -7106,7 +7126,7 @@ To enable them in a commercial project, please contact us.</translation>
         <location filename="../../view/Page/Form/Security/SecurityModePage.qml" line="59"/>
         <source>manage_account_e2e_encrypted_mode_interoperable_summary</source>
         <extracomment>&quot;Ce mode vous permet de profiter de toute les fonctionnalités de Linphone, toute en restant interopérable avec n’importe qu’elle autre service SIP.&quot;</extracomment>
-        <translation>This mode allows you to benefit from all the features of Linphone, while remaining interoperable with any other SIP service.</translation>
+        <translation>This mode allows you to benefit from all the features of CallnFax, while remaining interoperable with any other SIP service.</translation>
     </message>
     <message>
         <location filename="../../view/Page/Form/Security/SecurityModePage.qml" line="79"/>

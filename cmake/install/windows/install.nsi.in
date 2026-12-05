@@ -11,6 +11,10 @@ WriteRegStr HKLM "SOFTWARE\IM Providers\@APPLICATION_NAME@" "ProcessName" "@EXEC
 WriteRegStr HKLM "SOFTWARE\IM Providers\@APPLICATION_NAME@" "FriendlyName" "@APPLICATION_NAME@"
 
 
+# CallnFax: everything below registers link handlers (sip:, sips:, tel:, callto:, callnfax-*:).
+# Controlled by the single CMake switch CALLNFAX_REGISTER_LINK_HANDLERS (OFF by default).
+!if "@CALLNFAX_LINK_HANDLERS_NSIS@" == "1"
+
 # PROTOCOL declaration
 
 WriteRegStr HKCR "sip" "" "URL:sip Protocol"
@@ -105,3 +109,6 @@ WriteRegStr HKCR "@APPLICATION_NAME@.callto\Shell" "" ""
 WriteRegStr HKCR "@APPLICATION_NAME@.callto\Shell\Open" "" ""
 WriteRegStr HKCR "@APPLICATION_NAME@.callto\Shell\Open\Command" "" "$INSTDIR\bin\@EXECUTABLE_NAME@.exe $\"%1$\""
 WriteRegStr HKLM "SOFTWARE\@APPLICATION_VENDOR@\@APPLICATION_NAME@\Capabilities\URLAssociations" "callto" "@APPLICATION_NAME@.callto"
+
+# (end of CallnFax link handlers)
+!endif

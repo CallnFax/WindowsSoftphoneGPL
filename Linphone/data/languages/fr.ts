@@ -360,7 +360,7 @@
     <message>
         <location filename="../../view/Page/Layout/Settings/AccountSettingsGeneralLayout.qml" line="280"/>
         <source>manage_account_delete_message</source>
-        <translation>Votre compte sera retiré de ce client linphone, mais vous restez connecté sur vos autres clients</translation>
+        <translation>Votre compte sera retiré de ce client CallnFax, mais vous restez connecté sur vos autres clients</translation>
     </message>
     <message>
         <location filename="../../view/Page/Layout/Settings/AccountSettingsGeneralLayout.qml" line="300"/>
@@ -775,7 +775,7 @@
         <location filename="../../core/App.cpp" line="519"/>
         <source>info_popup_new_version_available_message</source>
         <extracomment>A new version of Linphone (%1) is available. %2</extracomment>
-        <translation type="unfinished">Une nouvelle version de Linphone (%1) est disponible. %2</translation>
+        <translation type="unfinished">Une nouvelle version de CallnFax (%1) est disponible. %2</translation>
     </message>
     <message>
         <location filename="../../core/App.cpp" line="527"/>
@@ -821,7 +821,7 @@
         <location filename="../../core/App.cpp" line="1254"/>
         <source>command_line_option_config_to_fetch</source>
         <extracomment>&quot;Specify the linphone configuration file to be fetched. It will be merged with the current configuration.&quot;</extracomment>
-        <translation>Specify the linphone configuration file to be fetched. It will be merged with the current configuration.</translation>
+        <translation>Specify the CallnFax configuration file to be fetched. It will be merged with the current configuration.</translation>
     </message>
     <message>
         <location filename="../../core/App.cpp" line="1256"/>
@@ -2212,7 +2212,7 @@
         <location filename="../../view/Page/Layout/Settings/CarddavSettingsLayout.qml" line="20"/>
         <source>settings_contacts_carddav_subtitle</source>
         <extracomment>&quot;Ajouter un carnet d’adresse CardDAV pour synchroniser vos contacts Linphone avec un carnet d’adresse tiers.&quot;</extracomment>
-        <translation>Ajouter un carnet d’adresse CardDAV pour synchroniser vos contacts Linphone avec un carnet d’adresse tiers.</translation>
+        <translation>Ajouter un carnet d’adresse CardDAV pour synchroniser vos contacts CallnFax avec un carnet d’adresse tiers.</translation>
     </message>
     <message>
         <location filename="../../view/Page/Layout/Settings/CarddavSettingsLayout.qml" line="32"/>
@@ -3853,7 +3853,7 @@ Vous êtes sur le point d’appeler “%1” voulez vous continuer ?</translatio
     <message>
         <location filename="../../view/Page/Layout/Settings/ContactsSettingsLayout.qml" line="22"/>
         <source>settings_contacts_carddav_subtitle</source>
-        <translation>Ajouter un carnet d’adresse CardDAV pour synchroniser vos contacts Linphone avec un carnet d’adresse tiers.</translation>
+        <translation>Ajouter un carnet d’adresse CardDAV pour synchroniser vos contacts CallnFax avec un carnet d’adresse tiers.</translation>
     </message>
     <message>
         <location filename="../../view/Page/Layout/Settings/ContactsSettingsLayout.qml" line="42"/>
@@ -4676,6 +4676,16 @@ Expiration : %1</translation>
 <context>
     <name>HelpPage</name>
     <message>
+        <source>callnfax_about_based_on_linphone</source>
+        <extracomment>&quot;Based on Linphone by Belledonne Communications, GPLv3&quot;</extracomment>
+        <translation>Basé sur Linphone de Belledonne Communications, GPLv3</translation>
+    </message>
+    <message>
+        <source>callnfax_about_source_code_title</source>
+        <extracomment>&quot;Source code&quot;</extracomment>
+        <translation>Code source</translation>
+    </message>
+    <message>
         <location filename="../../view/Page/Main/Help/HelpPage.qml" line="153"/>
         <source>help_advanced_title</source>
         <translation>Avancé</translation>
@@ -4938,6 +4948,16 @@ Expiration : %1</translation>
 </context>
 <context>
     <name>LoginLayout</name>
+    <message>
+        <source>callnfax_about_based_on_linphone</source>
+        <extracomment>&quot;Based on Linphone by Belledonne Communications, GPLv3&quot;</extracomment>
+        <translation>Basé sur Linphone de Belledonne Communications, GPLv3</translation>
+    </message>
+    <message>
+        <source>callnfax_about_source_code_title</source>
+        <extracomment>&quot;Source code&quot;</extracomment>
+        <translation>Code source</translation>
+    </message>
     <message>
         <location filename="../../view/Page/Layout/Login/LoginLayout.qml" line="83"/>
         <location filename="../../view/Page/Layout/Login/LoginLayout.qml" line="147"/>
@@ -6902,7 +6922,7 @@ Pour les activer dans un projet commercial, merci de nous contacter.</translatio
         <location filename="../../view/Page/Form/Login/SIPLoginPage.qml" line="136"/>
         <source>assistant_third_party_sip_account_create_linphone_account</source>
         <extracomment>&quot;Créer un compte linphone&quot;</extracomment>
-        <translation>Créer un compte linphone</translation>
+        <translation>Créer un compte CallnFax</translation>
     </message>
     <message>
         <location filename="../../view/Page/Form/Login/SIPLoginPage.qml" line="148"/>
@@ -7110,7 +7130,7 @@ Pour les activer dans un projet commercial, merci de nous contacter.</translatio
         <location filename="../../view/Page/Form/Security/SecurityModePage.qml" line="59"/>
         <source>manage_account_e2e_encrypted_mode_interoperable_summary</source>
         <extracomment>&quot;Ce mode vous permet de profiter de toute les fonctionnalités de Linphone, toute en restant interopérable avec n’importe qu’elle autre service SIP.&quot;</extracomment>
-        <translation>Ce mode vous permet de profiter de toute les fonctionnalités de Linphone, toute en restant interopérable avec n’importe qu’elle autre service SIP.</translation>
+        <translation>Ce mode vous permet de profiter de toute les fonctionnalités de CallnFax, toute en restant interopérable avec n’importe qu’elle autre service SIP.</translation>
     </message>
     <message>
         <location filename="../../view/Page/Form/Security/SecurityModePage.qml" line="79"/>

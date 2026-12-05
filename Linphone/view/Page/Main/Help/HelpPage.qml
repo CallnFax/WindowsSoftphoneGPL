@@ -124,10 +124,33 @@ AbstractMainPage {
 				isLink: true
                 //: "Licences GPLv3"
                 title: qsTr("help_about_gpl_licence_title")
-				subTitle: (copyrightRangeDate || applicationVendor ? '\u00A9 ': '') + (copyrightRangeDate ? copyrightRangeDate : '')+ (applicationVendor ? ' ' + applicationVendor : '')
+				// CallnFax: the copyright of the GPLv3 code stays with Belledonne Communications
+				subTitle: '\u00A9 ' + (copyrightRangeDate ? copyrightRangeDate + ' ' : '') + 'Belledonne Communications'
 				onClicked: {
 					rightPanelStackView.clear()
 					Qt.openUrlExternally(applicationLicenceUrl)
+				}
+			}
+			// CallnFax: credit to the original project
+			HelpIconLabelButton {
+				Layout.fillWidth: true
+				iconSource: AppIcons.copyright
+				actionable: false
+				titleLineCount: 2
+				//: "Based on Linphone by Belledonne Communications, GPLv3"
+				title: qsTr("callnfax_about_based_on_linphone")
+			}
+			// CallnFax: link to the corresponding source code (GPLv3)
+			HelpIconLabelButton {
+				Layout.fillWidth: true
+				iconSource: AppIcons.fileText
+				isLink: true
+				//: "Source code"
+				title: qsTr("callnfax_about_source_code_title")
+				subTitle: "github.com/CallnFax/WindowsSoftphoneGPL"
+				onClicked: {
+					rightPanelStackView.clear()
+					Qt.openUrlExternally("https://github.com/CallnFax/WindowsSoftphoneGPL")
 				}
 			}
 			HelpIconLabelButton {

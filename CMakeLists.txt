@@ -71,8 +71,13 @@ endif()
 
 set(CMAKE_INSTALL_PREFIX "${APPLICATION_OUTPUT_DIR}")
 
-set(LINPHONEAPP_APPLICATION_NAME "Linphone" CACHE STRING "Application name" )
-set(LINPHONEAPP_EXECUTABLE_NAME "linphone" CACHE STRING "Executable name" )
+# CallnFax: product name and executable name. The executable name also names the user data folder
+# (%LOCALAPPDATA%\callnfax), so CallnFax never shares a profile with stock Linphone.
+set(LINPHONEAPP_APPLICATION_NAME "CallnFax" CACHE STRING "Application name" )
+set(LINPHONEAPP_EXECUTABLE_NAME "callnfax" CACHE STRING "Executable name" )
+# CallnFax: the ONE switch for link handlers (sip:, sips:, tel:, callto:, callnfax-*:) in the Windows installer.
+# OFF while stock Linphone is installed on the same PC; turn ON for the customer release.
+option(CALLNFAX_REGISTER_LINK_HANDLERS "Register sip/sips/tel/callto link handlers in the Windows installer" OFF)
 
 # Include application_info.cmake here as the LINPHONEAPP_APPLICATION_NAME variable must be known as it is set to the APPLICATION_NAME variable.
 include(Linphone/application_info.cmake)

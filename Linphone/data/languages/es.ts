@@ -271,7 +271,7 @@
     <message>
         <location filename="../../view/Page/Layout/Settings/AccountSettingsGeneralLayout.qml" line="188"/>
         <source>manage_account_delete_message</source>
-        <translation>Su cuenta se eliminará de este cliente de Linphone, pero permanecerá conectado en otros clientes.</translation>
+        <translation>Su cuenta se eliminará de este cliente de CallnFax, pero permanecerá conectado en otros clientes.</translation>
     </message>
     <message>
         <location filename="../../view/Page/Layout/Settings/AccountSettingsGeneralLayout.qml" line="207"/>
@@ -711,7 +711,7 @@
         <location filename="../../core/App.cpp" line="945"/>
         <source>command_line_option_config_to_fetch</source>
         <extracomment>&quot;Specify the linphone configuration file to be fetched. It will be merged with the current configuration.&quot;</extracomment>
-        <translation>Indicar el fichero de configuración de linphone a cargar. Los ajustes se combinarán con la configuración actual.</translation>
+        <translation>Indicar el fichero de configuración de CallnFax a cargar. Los ajustes se combinarán con la configuración actual.</translation>
     </message>
     <message>
         <location filename="../../core/App.cpp" line="947"/>
@@ -775,7 +775,7 @@
     <message>
         <location filename="../../core/App.cpp" line="517"/>
         <source>info_popup_new_version_available_message</source>
-        <translation type="unfinished">Hay una nueva versión de Linphone (%1) disponible en %1</translation>
+        <translation type="unfinished">Hay una nueva versión de CallnFax (%1) disponible en %1</translation>
     </message>
     <message>
         <location filename="../../core/App.cpp" line="525"/>
@@ -3868,6 +3868,16 @@ Error</extracomment>
 <context>
     <name>HelpPage</name>
     <message>
+        <source>callnfax_about_based_on_linphone</source>
+        <extracomment>&quot;Based on Linphone by Belledonne Communications, GPLv3&quot;</extracomment>
+        <translation>Basado en Linphone de Belledonne Communications, GPLv3</translation>
+    </message>
+    <message>
+        <source>callnfax_about_source_code_title</source>
+        <extracomment>&quot;Source code&quot;</extracomment>
+        <translation>Código fuente</translation>
+    </message>
+    <message>
         <location filename="../../view/Page/Main/Help/HelpPage.qml" line="40"/>
         <source>help_title</source>
         <extracomment>&quot;Aide&quot;</extracomment>
@@ -4116,6 +4126,16 @@ Error</extracomment>
 </context>
 <context>
     <name>LoginLayout</name>
+    <message>
+        <source>callnfax_about_based_on_linphone</source>
+        <extracomment>&quot;Based on Linphone by Belledonne Communications, GPLv3&quot;</extracomment>
+        <translation>Basado en Linphone de Belledonne Communications, GPLv3</translation>
+    </message>
+    <message>
+        <source>callnfax_about_source_code_title</source>
+        <extracomment>&quot;Source code&quot;</extracomment>
+        <translation>Código fuente</translation>
+    </message>
     <message>
         <location filename="../../view/Page/Layout/Login/LoginLayout.qml" line="77"/>
         <location filename="../../view/Page/Layout/Login/LoginLayout.qml" line="141"/>

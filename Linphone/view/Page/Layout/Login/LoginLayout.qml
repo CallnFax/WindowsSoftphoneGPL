@@ -112,7 +112,18 @@ Rectangle {
 					imageSource: AppIcons.copyright
                     //: "Copyright
                     title: qsTr("help_about_copyright_title")
-					text: applicationVendor
+					// CallnFax: credit to the original project instead of the vendor name
+					//: "Based on Linphone by Belledonne Communications, GPLv3"
+					text: qsTr("callnfax_about_based_on_linphone")
+				}
+				// CallnFax: link to the corresponding source code (GPLv3)
+				AboutLine {
+					imageSource: AppIcons.fileText
+					//: "Source code"
+					title: qsTr("callnfax_about_source_code_title")
+					text: "github.com/CallnFax/WindowsSoftphoneGPL"
+					enableMouseArea: true
+					onContentClicked: Qt.openUrlExternally("https://github.com/CallnFax/WindowsSoftphoneGPL")
 				}
 				Item {
 					// Item to shift close button

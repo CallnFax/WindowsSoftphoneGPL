@@ -327,7 +327,14 @@ if(${ENABLE_APP_PACKAGING})
 		set(CPACK_GENERATOR "NSIS")
 		set(DO_GENERATOR YES)
 		set(PACKAGE_EXT "exe")
-		set(CPACK_PACKAGE_FILE_NAME "${CPACK_PACKAGE_NAME}-${PACKAGE_VERSION}-${BIN_ARCH}")
+		# CallnFax: installer is named CallnFax-Setup-<version>.exe
+		set(CPACK_PACKAGE_FILE_NAME "${CPACK_PACKAGE_NAME}-Setup-${PACKAGE_VERSION}")
+		# CallnFax: link handlers switch, read by install.nsi.in (see CALLNFAX_REGISTER_LINK_HANDLERS in CMakeLists.txt)
+		if(CALLNFAX_REGISTER_LINK_HANDLERS)
+			set(CALLNFAX_LINK_HANDLERS_NSIS 1)
+		else()
+			set(CALLNFAX_LINK_HANDLERS_NSIS 0)
+		endif()
 		set(CPACK_SOURCE_IGNORE_FILES "*Qt*.pdb;*.lib;*.cmake")
 		set(CPACK_IGNORE_FILES ".*Qt.*\\.pdb$" ".*\\.lib$" ".*\\.cmake$") #Not documented
 
