@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
+<defs>
+ <linearGradient id="ring" x1="0.15" y1="0.05" x2="0.85" y2="0.95">
+  <stop offset="0" stop-color="#3ED2FF"/><stop offset="0.42" stop-color="#0B6BCB"/>
+  <stop offset="0.62" stop-color="#173E96"/><stop offset="0.82" stop-color="#F2B437"/><stop offset="1" stop-color="#F8CF63"/>
+ </linearGradient>
+ <linearGradient id="orb" x1="0" y1="0" x2="1" y2="0">
+  <stop offset="0" stop-color="#F8D27A"/><stop offset="0.5" stop-color="#F5C451"/><stop offset="1" stop-color="#EFA92A"/>
+ </linearGradient>
+ <clipPath id="back"><rect x="0" y="0" width="256" height="128"/></clipPath>
+ <clipPath id="front"><rect x="0" y="128" width="256" height="128"/></clipPath>
+</defs>
+<g transform="rotate(-12 128 128)">
+ <ellipse cx="128" cy="128" rx="112" ry="32" fill="none" stroke="url(#orb)" stroke-width="20" clip-path="url(#back)" opacity="0.9"/>
+</g>
+<ellipse cx="128" cy="128" rx="62" ry="88" fill="none" stroke="url(#ring)" stroke-width="42" transform="rotate(32 128 128)"/>
+<g transform="rotate(-12 128 128)">
+ <ellipse cx="128" cy="128" rx="112" ry="32" fill="none" stroke="url(#orb)" stroke-width="20" clip-path="url(#front)"/>
+</g>
+</svg>

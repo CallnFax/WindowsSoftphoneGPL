@@ -199,10 +199,11 @@ AbstractWindow {
 	Component {
 		id: splashScreen
 		Rectangle {
-			color: DefaultStyle.grey_0
+			// CallnFax: navy splash with the logo for dark backgrounds
+			color: "#002356"
 			Image {
 				anchors.centerIn: parent
-				source: AppIcons.splashscreenLogo
+				source: AppIcons.splashscreenLogoForDark
                 sourceSize.width: Utils.getSizeWithScreenRatio(395)
                 sourceSize.height: Utils.getSizeWithScreenRatio(395)
                 width: Utils.getSizeWithScreenRatio(395)

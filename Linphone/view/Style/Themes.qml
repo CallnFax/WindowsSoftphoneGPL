@@ -52,6 +52,15 @@ QtObject {
                 "main600": "#D60090",
                 "main700": "#B8007A"
             },
+            // CallnFax palette (main500 = CallnFax Blue; white text on it is 5.3:1)
+            "callnfax": {
+                "main100": "#E2EDF9",
+                "main200": "#BBD6F0",
+                "main300": "#85B5E5",
+                "main500": "#0B6BCB",
+                "main600": "#0752A2",
+                "main700": "#043C7F"
+            },
             "purple": {
                 "main100": "#FFD6FF",
                 "main200": "#F0B3F0",

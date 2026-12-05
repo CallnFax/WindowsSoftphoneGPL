@@ -3,7 +3,8 @@ import QtQuick
 
 QtObject {
 	property string welcomeLinphoneLogo: "image://internal/linphone.svg"
-	property string logo: "image://internal/logo.svg"
+	// CallnFax: AppIcons.logo is only drawn at 12 px (notification popups), so it uses the thick-stroke small icon
+	property string logo: "image://internal/logo-small.svg"
 	property string welcomeLock: "image://internal/secured.svg"
 	property string lock: "image://internal/lock.svg"
 	property string lockSimple: "image://internal/lock-simple.svg"
@@ -13,6 +14,8 @@ QtObject {
 	property string notTrusted: "image://internal/not-trusted.svg"
 	property string welcomeOpenSource: "image://internal/open_source.svg"
 	property string splashscreenLogo: "image://internal/splashscreen-logo.svg"
+	// CallnFax: splash artwork for the navy splash background (glow logo; never used below 64 px)
+	property string splashscreenLogoForDark: "image://internal/callnfax-logo-for-dark.png"
 	property string eyeHide: "image://internal/eye.svg"
 	property string eyeShow: "image://internal/eye-slash.svg"
 	property string downArrow: "image://internal/caret-down.svg"
