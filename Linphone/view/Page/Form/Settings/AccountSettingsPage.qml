@@ -17,7 +17,8 @@ AbstractSettingsMenu {
         //: "Général"
         {title: qsTr("settings_general_title"), layout: "AccountSettingsGeneralLayout", model: account},
         //: "Paramètres de compte"
-        {title: qsTr("settings_account_title"), layout: "AccountSettingsParametersLayout", model: account}
+        // CallnFax: "Account settings" tab (transport, server, proxy, STUN, conference/LIME/CCMP URLs) hidden
+        {title: qsTr("settings_account_title"), layout: "AccountSettingsParametersLayout", model: account, visible: false}
 	]
 	Connections {
 		target: account ? account.core : null

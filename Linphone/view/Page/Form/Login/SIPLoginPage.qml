@@ -42,8 +42,8 @@ LoginLayout {
 			Text {
                 Accessible.role: Accessible.Heading
                 Accessible.name: text
-                //: Compte SIP tiers
-                text: qsTr("assistant_login_third_party_sip_account_title")
+                //: "Sign in to %1"
+                text: qsTr("callnfax_sign_in_title").arg(applicationName)
 				font {
                     pixelSize: Typography.h1.pixelSize
                     weight: Typography.h1.weight
@@ -55,7 +55,8 @@ LoginLayout {
 			Layout.fillWidth: true
 		},
 		RowLayout {
-			visible: !SettingsCpp.assistantHideCreateAccount
+			// CallnFax: always shown; the button opens the CallnFax sign-up page, never a Linphone one
+			visible: true
             Layout.rightMargin: Utils.getSizeWithScreenRatio(51)
             spacing: Utils.getSizeWithScreenRatio(20)
 			Text {
@@ -69,12 +70,13 @@ LoginLayout {
 			}
 			BigButton {
 				Layout.alignment: Qt.AlignRight
-                //: S'inscrire
-                text: qsTr("assistant_account_register")
+                //: "Get CallnFax"
+                text: qsTr("callnfax_get_callnfax")
 				style: ButtonStyle.main
+				Accessible.role: Accessible.Link
 				onClicked: {
-					console.debug("[SIPLoginPage] User: go to register page")
-					mainItem.goToRegister()
+					console.debug("[SIPLoginPage] User: open CallnFax sign-up page")
+					Qt.openUrlExternally("https://callnfax.com/registration/")
 				}
 			}
 		}
@@ -130,6 +132,8 @@ LoginLayout {
                     spacing: Utils.getSizeWithScreenRatio(20)
 					BigButton {
 						id: createAccountButton
+						// CallnFax: never offer Linphone account creation
+						visible: false
 						style: ButtonStyle.secondary
 						Layout.fillWidth: true
                         //: "Créer un compte linphone"
@@ -183,6 +187,8 @@ LoginLayout {
 						spacing: Utils.getSizeWithScreenRatio(22)
 						// alignment item
 						Item {
+							// CallnFax: the right-hand column it aligns with is hidden
+							visible: false
 							Layout.preferredHeight: advancedParametersTitle.implicitHeight
 						}
 						ColumnLayout {
@@ -221,6 +227,8 @@ LoginLayout {
 							}
 							FormItemLayout {
 								id: domain
+								// CallnFax: domain fixed to dat.cnfax.info by linphonerc-factory, not shown
+								visible: false
 								//: "Domaine"
 								label: qsTr("sip_address_domain")
 								//: "Domaine de votre identité SIP (ex: sip.example.com)"
@@ -259,6 +267,8 @@ LoginLayout {
 								}
 							}
 							FormItemLayout {
+								// CallnFax: transport fixed to TLS by linphonerc-factory, not shown
+								visible: false
 								//: "Transport"
 								label: qsTr("transport")
 								Layout.fillWidth: true
@@ -379,6 +389,8 @@ LoginLayout {
 					}
 				}
 				ColumnLayout {
+					// CallnFax: advanced parameters (Authentication ID, Registrar URI, Outbound proxy) hidden
+					visible: false
 					Layout.preferredWidth: Utils.getSizeWithScreenRatio(360)
 					Layout.fillHeight: true
 					spacing: Utils.getSizeWithScreenRatio(22)

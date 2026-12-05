@@ -117,6 +117,8 @@ LoginLayout {
 					Layout.preferredWidth: loginForm.width
                     Layout.preferredHeight: Utils.getSizeWithScreenRatio(47)
                     Layout.topMargin: Utils.getSizeWithScreenRatio(25)
+					// CallnFax: "Remote provisioning" hidden
+					visible: false
                     //: "Configuration distante"
                     text: qsTr("assistant_login_remote_provisioning")
 					style: ButtonStyle.secondary

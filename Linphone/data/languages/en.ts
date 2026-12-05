@@ -910,7 +910,7 @@
         <location filename="../../view/Control/Popup/Dialog/AuthenticationDialog.qml" line="99"/>
         <source>assistant_account_login</source>
         <extracomment>Connexion</extracomment>
-        <translation>Connection</translation>
+        <translation>Sign in</translation>
     </message>
     <message>
         <location filename="../../view/Control/Popup/Dialog/AuthenticationDialog.qml" line="107"/>
@@ -4387,7 +4387,7 @@ You are about to call &quot;%1&quot; do you want to continue?</translation>
         <location filename="../../view/Control/Form/Settings/EncryptionSettings.qml" line="36"/>
         <source>call_stats_media_encryption</source>
         <extracomment>Media encryption : %1</extracomment>
-        <translation>Media encryption : %1%2</translation>
+        <translation>Media encryption : %1</translation>
     </message>
     <message>
         <location filename="../../view/Control/Form/Settings/EncryptionSettings.qml" line="47"/>
@@ -4925,7 +4925,7 @@ Expiration : %1</translation>
         <location filename="../../view/Control/Form/Login/LoginForm.qml" line="78"/>
         <source>assistant_account_login</source>
         <extracomment>&quot;Connexion&quot;</extracomment>
-        <translation>Connection</translation>
+        <translation>Sign in</translation>
     </message>
     <message>
         <location filename="../../view/Control/Form/Login/LoginForm.qml" line="117"/>
@@ -5014,7 +5014,7 @@ Expiration : %1</translation>
         <location filename="../../view/Page/Form/Login/LoginPage.qml" line="60"/>
         <source>assistant_account_login</source>
         <extracomment>Connexion</extracomment>
-        <translation>Connection</translation>
+        <translation>Sign in</translation>
     </message>
     <message>
         <location filename="../../view/Page/Form/Login/LoginPage.qml" line="78"/>
@@ -6757,7 +6757,7 @@ Expiration : %1</translation>
     <message>
         <location filename="../../view/Page/Form/Register/RegisterPage.qml" line="119"/>
         <source>assistant_account_login</source>
-        <translation>Connection</translation>
+        <translation>Sign in</translation>
     </message>
     <message>
         <location filename="../../view/Page/Form/Register/RegisterPage.qml" line="141"/>
@@ -6878,6 +6878,16 @@ Expiration : %1</translation>
 <context>
     <name>SIPLoginPage</name>
     <message>
+        <source>callnfax_sign_in_title</source>
+        <extracomment>&quot;Sign in to %1&quot;</extracomment>
+        <translation>Sign in to %1</translation>
+    </message>
+    <message>
+        <source>callnfax_get_callnfax</source>
+        <extracomment>&quot;Get CallnFax&quot;</extracomment>
+        <translation>Get CallnFax</translation>
+    </message>
+    <message>
         <location filename="../../view/Page/Form/Login/SIPLoginPage.qml" line="33"/>
         <source>return_accessible_name</source>
         <extracomment>Return</extracomment>
@@ -6978,7 +6988,7 @@ To enable them in a commercial project, please contact us.</translation>
         <location filename="../../view/Page/Form/Login/SIPLoginPage.qml" line="304"/>
         <location filename="../../view/Page/Form/Login/SIPLoginPage.qml" line="309"/>
         <source>assistant_account_login</source>
-        <translation>Connection</translation>
+        <translation>Sign in</translation>
     </message>
     <message>
         <location filename="../../view/Page/Form/Login/SIPLoginPage.qml" line="360"/>

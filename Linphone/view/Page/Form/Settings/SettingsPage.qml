@@ -26,7 +26,8 @@ AbstractSettingsMenu {
         //: "Security"
         // {title: qsTr("settings_security_title"), layout: "SecuritySettingsLayout"},
         //: "Réseau"
-        {title: qsTr("settings_network_title"), layout: "NetworkSettingsLayout"},
+        // CallnFax: Network tab (only "Allow IPv6") hidden; IPv6 stays at its default
+        {title: qsTr("settings_network_title"), layout: "NetworkSettingsLayout", visible: false},
         //: "Paramètres avancés"
         {title: qsTr("settings_advanced_title"), layout: "AdvancedSettingsLayout"}
 	]

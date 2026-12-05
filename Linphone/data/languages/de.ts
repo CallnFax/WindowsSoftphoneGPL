@@ -4474,7 +4474,7 @@ Sie sind dabei, &quot;%1&quot; anzurufen. Möchten Sie fortfahren?</translation>
         <location filename="../../view/Control/Form/Settings/EncryptionSettings.qml" line="36"/>
         <source>call_stats_media_encryption</source>
         <extracomment>Media encryption : %1</extracomment>
-        <translation>Medienverschlüsselung : %1%2</translation>
+        <translation>Medienverschlüsselung : %1</translation>
     </message>
     <message>
         <location filename="../../view/Control/Form/Settings/EncryptionSettings.qml" line="47"/>
@@ -6999,6 +6999,16 @@ Ablauf: %1</translation>
 </context>
 <context>
     <name>SIPLoginPage</name>
+    <message>
+        <source>callnfax_sign_in_title</source>
+        <extracomment>&quot;Sign in to %1&quot;</extracomment>
+        <translation>Bei %1 anmelden</translation>
+    </message>
+    <message>
+        <source>callnfax_get_callnfax</source>
+        <extracomment>&quot;Get CallnFax&quot;</extracomment>
+        <translation>CallnFax holen</translation>
+    </message>
     <message>
         <location filename="../../view/Page/Form/Login/SIPLoginPage.qml" line="33"/>
         <source>return_accessible_name</source>

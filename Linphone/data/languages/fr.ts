@@ -910,7 +910,7 @@
         <location filename="../../view/Control/Popup/Dialog/AuthenticationDialog.qml" line="99"/>
         <source>assistant_account_login</source>
         <extracomment>Connexion</extracomment>
-        <translation>Connexion</translation>
+        <translation>Se connecter</translation>
     </message>
     <message>
         <location filename="../../view/Control/Popup/Dialog/AuthenticationDialog.qml" line="107"/>
@@ -4925,7 +4925,7 @@ Expiration : %1</translation>
         <location filename="../../view/Control/Form/Login/LoginForm.qml" line="78"/>
         <source>assistant_account_login</source>
         <extracomment>&quot;Connexion&quot;</extracomment>
-        <translation>Connexion</translation>
+        <translation>Se connecter</translation>
     </message>
     <message>
         <location filename="../../view/Control/Form/Login/LoginForm.qml" line="117"/>
@@ -5014,7 +5014,7 @@ Expiration : %1</translation>
         <location filename="../../view/Page/Form/Login/LoginPage.qml" line="60"/>
         <source>assistant_account_login</source>
         <extracomment>Connexion</extracomment>
-        <translation>Connexion</translation>
+        <translation>Se connecter</translation>
     </message>
     <message>
         <location filename="../../view/Page/Form/Login/LoginPage.qml" line="78"/>
@@ -6761,7 +6761,7 @@ Expiration : %1</translation>
     <message>
         <location filename="../../view/Page/Form/Register/RegisterPage.qml" line="119"/>
         <source>assistant_account_login</source>
-        <translation>Connexion</translation>
+        <translation>Se connecter</translation>
     </message>
     <message>
         <location filename="../../view/Page/Form/Register/RegisterPage.qml" line="141"/>
@@ -6882,6 +6882,16 @@ Expiration : %1</translation>
 <context>
     <name>SIPLoginPage</name>
     <message>
+        <source>callnfax_sign_in_title</source>
+        <extracomment>&quot;Sign in to %1&quot;</extracomment>
+        <translation>Se connecter à %1</translation>
+    </message>
+    <message>
+        <source>callnfax_get_callnfax</source>
+        <extracomment>&quot;Get CallnFax&quot;</extracomment>
+        <translation>Obtenir CallnFax</translation>
+    </message>
+    <message>
         <location filename="../../view/Page/Form/Login/SIPLoginPage.qml" line="33"/>
         <source>return_accessible_name</source>
         <extracomment>Return</extracomment>
@@ -6982,7 +6992,7 @@ Pour les activer dans un projet commercial, merci de nous contacter.</translatio
         <location filename="../../view/Page/Form/Login/SIPLoginPage.qml" line="304"/>
         <location filename="../../view/Page/Form/Login/SIPLoginPage.qml" line="309"/>
         <source>assistant_account_login</source>
-        <translation>Connexion</translation>
+        <translation>Se connecter</translation>
     </message>
     <message>
         <location filename="../../view/Page/Form/Login/SIPLoginPage.qml" line="360"/>

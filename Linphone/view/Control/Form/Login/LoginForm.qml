@@ -129,6 +129,8 @@ ColumnLayout {
 		}
 		SmallButton {
 			id: forgottenButton
+			// CallnFax: "Forgotten password" hidden (it opened Linphone's recovery page)
+			visible: false
 			style: ButtonStyle.noBackground
             //: "Mot de passe oublié ?"
             text: qsTr("assistant_forgotten_password")

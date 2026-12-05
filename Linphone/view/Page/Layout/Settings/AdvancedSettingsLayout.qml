@@ -22,30 +22,35 @@ AbstractSettingsLayout {
             title: qsTr("settings_remote_provisioning_title"),
 			subTitle: "",
 			contentComponent: remoteProvisioningComponent,
-			hideTopSeparator: true
+			hideTopSeparator: true,
+			visible: false // CallnFax: remote provisioning URL hidden
 		},
 		{
             //: Security / Encryption
             title: qsTr("settings_security_title"),
 			subTitle: "",
 			contentComponent: securityComponent,
+			visible: false // CallnFax: SRTP + mandatory fixed by linphonerc-factory; selector and toggle hidden
 		},
 		{
             //: Audio codecs
             title: qsTr("settings_advanced_audio_codecs_title"),
 			subTitle: "",
 			contentComponent: audioCodecsComponent,
+			visible: false // CallnFax: codec order fixed by linphonerc-factory; toggles hidden
 		},
 		{
             //: Video codecs
             title: qsTr("settings_advanced_video_codecs_title"),
 			subTitle: "",
-			contentComponent: videoCodecsComponent
+			contentComponent: videoCodecsComponent,
+			visible: false // CallnFax: video codec toggles hidden
 		},
 		{
 			title: "",
 			subTitle: "",
-			contentComponent: hideFpsComponent
+			contentComponent: hideFpsComponent,
+			visible: false // CallnFax: "Hide FPS" hidden
 		}
 	]
 

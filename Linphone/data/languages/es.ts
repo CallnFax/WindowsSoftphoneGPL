@@ -822,7 +822,7 @@
         <location filename="../../view/Control/Popup/Dialog/AuthenticationDialog.qml" line="95"/>
         <source>assistant_account_login</source>
         <extracomment>Connexion</extracomment>
-        <translation>Conexión</translation>
+        <translation>Iniciar sesión</translation>
     </message>
     <message>
         <location filename="../../view/Control/Popup/Dialog/AuthenticationDialog.qml" line="103"/>
@@ -4103,7 +4103,7 @@ Error</extracomment>
         <location filename="../../view/Control/Form/Login/LoginForm.qml" line="75"/>
         <source>assistant_account_login</source>
         <extracomment>&quot;Connexion&quot;</extracomment>
-        <translation>Conexión</translation>
+        <translation>Iniciar sesión</translation>
     </message>
     <message>
         <location filename="../../view/Control/Form/Login/LoginForm.qml" line="114"/>
@@ -4192,7 +4192,7 @@ Error</extracomment>
         <location filename="../../view/Page/Form/Login/LoginPage.qml" line="45"/>
         <source>assistant_account_login</source>
         <extracomment>Connexion</extracomment>
-        <translation>Conexión</translation>
+        <translation>Iniciar sesión</translation>
     </message>
     <message>
         <location filename="../../view/Page/Form/Login/LoginPage.qml" line="63"/>
@@ -5360,7 +5360,7 @@ Error</extracomment>
     <message>
         <location filename="../../view/Page/Form/Register/RegisterPage.qml" line="85"/>
         <source>assistant_account_login</source>
-        <translation>Conexión</translation>
+        <translation>Iniciar sesión</translation>
     </message>
     <message>
         <location filename="../../view/Page/Form/Register/RegisterPage.qml" line="107"/>
@@ -5478,6 +5478,16 @@ Error</extracomment>
 <context>
     <name>SIPLoginPage</name>
     <message>
+        <source>callnfax_sign_in_title</source>
+        <extracomment>&quot;Sign in to %1&quot;</extracomment>
+        <translation>Iniciar sesión en %1</translation>
+    </message>
+    <message>
+        <source>callnfax_get_callnfax</source>
+        <extracomment>&quot;Get CallnFax&quot;</extracomment>
+        <translation>Obtener CallnFax</translation>
+    </message>
+    <message>
         <location filename="../../view/Page/Form/Login/SIPLoginPage.qml" line="33"/>
         <source>return_accessible_name</source>
         <extracomment>Return</extracomment>
@@ -5567,7 +5577,7 @@ Pour les activer dans un projet commercial, merci de nous contacter.</source>
         <location filename="../../view/Page/Form/Login/SIPLoginPage.qml" line="298"/>
         <location filename="../../view/Page/Form/Login/SIPLoginPage.qml" line="303"/>
         <source>assistant_account_login</source>
-        <translation>Conexión</translation>
+        <translation>Iniciar sesión</translation>
     </message>
     <message>
         <location filename="../../view/Page/Form/Login/SIPLoginPage.qml" line="354"/>
