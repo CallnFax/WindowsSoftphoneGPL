@@ -17,7 +17,7 @@ Control.Control {
 	property int selectedFilesCount: 0
 	// property alias cursorPosition: sendingTextArea.cursorPosition
 	
-	property bool dropEnabled: true
+	property bool dropEnabled: false // CallnFax: file attachments off for now (no file server); was true
 	property bool isEphemeral : false
 	property bool emojiVisible: false
 
@@ -109,6 +109,8 @@ Control.Control {
 					}
 				}
 				BigButton {
+					// CallnFax: attachment button hidden for now (no file server)
+					visible: false
 					style: ButtonStyle.noBackground
 					icon.source: AppIcons.paperclip
 					Accessible.name: qsTr("chat_attach_file_accessible_name")
@@ -226,7 +228,9 @@ Control.Control {
 								//: Cannot record a message while a call is ongoing
 								ToolTip.text: qsTr("cannot_record_while_in_call_tooltip")
 								enabled: !mainItem.callOngoing
-								visible: !mainItem.callOngoing && sendingTextArea.text.length === 0 && mainItem.selectedFilesCount === 0 && !mainItem.isEditing
+								// CallnFax: voice message button hidden for now (no file server). Was:
+								// visible: !mainItem.callOngoing && sendingTextArea.text.length === 0 && mainItem.selectedFilesCount === 0 && !mainItem.isEditing
+								visible: false
 								style: ButtonStyle.noBackground
 								hoverEnabled: true
 								icon.source: AppIcons.microphone

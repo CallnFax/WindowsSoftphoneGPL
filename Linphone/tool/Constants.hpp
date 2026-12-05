@@ -56,21 +56,22 @@ public:
 	static constexpr int VersionUpdateCheckInterval = 86400000; // 24 hours in milliseconds.
 
 	static constexpr char DefaultXmlrpcUri[] = "https://subscribe.linphone.org:444/wizard.php";
-	static constexpr char DefaultUploadLogsServer[] =
-	    "https://files.linphone.org:443/http-file-transfer-server/hft.php";
+	// CallnFax: log upload disabled (an empty config value falls back to this default, so it is blanked here)
+	static constexpr char DefaultUploadLogsServer[] = "";
 	static constexpr char RetiredUploadLogsServer[] = "https://www.linphone.org:444/lft.php";
 	static constexpr char DefaultContactMessageExpireValue[] = "2419200";
 	static constexpr char DefaultContactParametersOnRemove[] = "message-expires=0";
 	static constexpr int DefaultExpires = 600;
 	static constexpr int DefaultPublishExpires = 120;
-	static constexpr char DownloadUrl[] = "https://www.linphone.org/technical-corner/linphone";
+	static constexpr char DownloadUrl[] = "https://callnfax.com/softphones/"; // CallnFax (not used by this version)
 	static constexpr char VersionCheckReleaseUrl[] = "https://download.linphone.org/releases";
 	static constexpr char VersionCheckNightlyUrl[] = "https://download.linphone.org/snapshots";
 	static constexpr char PasswordRecoveryUrl[] = "https://subscribe.linphone.org/recovery/email";
-	static constexpr char CguUrl[] = "https://www.linphone.org/en/terms-of-use/";
-	static constexpr char PrivatePolicyUrl[] = "https://www.linphone.org/en/privacy-policy/";
-	static constexpr char ContactUrl[] = "https://www.linphone.org/contact";
-	static constexpr char TranslationUrl[] = "https://weblate.linphone.org/projects/linphone-desktop/";
+	// CallnFax: terms, privacy and contact pages (compile-time constants; no config key exists for them)
+	static constexpr char CguUrl[] = "https://callnfax.com/privacy-policy-and-terms/";
+	static constexpr char PrivatePolicyUrl[] = "https://callnfax.com/privacy-policy-and-terms/";
+	static constexpr char ContactUrl[] = "https://callnfax.com/contact-us/";
+	static constexpr char TranslationUrl[] = ""; // CallnFax: translation link hidden
 
 	static constexpr int MaxMosaicParticipants =
 	    6; // From 7, the mosaic quality will be limited to avoid useless computations
@@ -80,8 +81,9 @@ public:
 	static constexpr char DefaultRlsUri[] = "sips:rls@sip.linphone.org";
 	static constexpr char DefaultLogsEmail[] = "linphone-desktop@belledonne-communications.com";
 
-	static constexpr char DefaultFlexiAPIURL[] = "https://subscribe.linphone.org/api/"; // Need "/" at the end
-	static constexpr char RemoteProvisioningURL[] = "https://subscribe.linphone.org/api/provisioning";
+	// CallnFax: Flexisip Account Manager (the runtime value is [account_creator] url in linphonerc-factory)
+	static constexpr char DefaultFlexiAPIURL[] = "https://dat.cnfax.info/api/"; // Need "/" at the end
+	static constexpr char RemoteProvisioningURL[] = "https://dat.cnfax.info/provisioning";
 	static constexpr char RemoteProvisioningBasicAuth[] = "";
 	// OAuth2 settings
 	static constexpr char OAuth2AuthorizationUrl[] = "";
@@ -158,7 +160,8 @@ public:
 	static constexpr char PathCrashpad[] = "/crashpad/";
 	static constexpr char PathCrashpadAttachments[] = "/crashpad/attachments/";
 	static constexpr char PathCrashpadHandler[] = CRASHPAD_EXECUTABLE_NAME;
-	static constexpr char BugsplatUrl[] = "https://" BUGSPLAT_DATABASE ".bugsplat.com/post/bp/crash/crashpad.php";
+	// CallnFax: no crash-report upload to the upstream BugSplat database (crash dumps stay on the PC)
+	static constexpr char BugsplatUrl[] = "";
 #endif
 
 	static constexpr char PathCallHistoryList[] = "/call-history.db";

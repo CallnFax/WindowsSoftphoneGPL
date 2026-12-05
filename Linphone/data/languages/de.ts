@@ -362,7 +362,7 @@
         <location filename="../../view/Page/Layout/Settings/AccountSettingsGeneralLayout.qml" line="302"/>
         <source>manage_account_dialog_remove_account_message</source>
         <extracomment>Si vous souhaitez supprimer définitivement votre compte rendez-vous sur : https://subscribe.linphone.org</extracomment>
-        <translation>Wenn Sie Ihr Konto dauerhaft löschen möchten, besuchen Sie: https://subscribe.linphone.org</translation>
+        <translation>Um Ihr CallnFax-Konto dauerhaft zu löschen, kontaktieren Sie uns unter callnfax.com/contact-us.</translation>
     </message>
     <message>
         <location filename="../../view/Page/Layout/Settings/AccountSettingsGeneralLayout.qml" line="75"/>

@@ -1,3 +1,7 @@
+[account_creator]
+# CallnFax: Flexisip Account Manager (FlexiAPI)
+url=https://dat.cnfax.info/api/
+
 [alerts]
 alerts_enabled=1
 
@@ -19,8 +23,12 @@ enable_basic_to_client_group_chat_room_migration=0
 enable_simple_group_chat_message_state=0
 notify_each_friend_individually_when_presence_received=0
 hide_empty_chat_rooms=1
+# CallnFax: no update check against download.linphone.org
+version_check_url_root=
 
 [net]
+# CallnFax: no STUN server (Flexisip MediaRelay on dat.cnfax.info handles NAT; no third-party STUN)
+stun_server=
 force_ice_disablement=0
 mtu=1300
 
@@ -67,6 +75,7 @@ assistant_hide_create_account=1
 disable_meetings_feature=1
 max_account=1
 disable_command_line=1
+logs_email=
 
 [video]
 auto_resize_preview_to_keep_ratio=1

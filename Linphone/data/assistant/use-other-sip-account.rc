@@ -29,7 +29,7 @@
     <entry name="protocols" overwrite="true"></entry>
   </section>
   <section name="misc">
-    <entry name="version_check_url_root" overwrite="true">https://download.linphone.org/releases</entry>
+    <entry name="version_check_url_root" overwrite="true"></entry>
   </section>
   <section name="sip">
     <entry name="use_rls_presence" overwrite="true"></entry>
@@ -51,7 +51,7 @@
   </section>
   <section name="assistant">
     <entry name="domain" overwrite="true"></entry>
-    <entry name="algorithm" overwrite="true">MD5</entry>
+    <entry name="algorithm" overwrite="true">SHA-256</entry>
     <entry name="password_max_length" overwrite="true">-1</entry>
     <entry name="password_min_length" overwrite="true">0</entry>
     <entry name="username_length" overwrite="true">-1</entry>

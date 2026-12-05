@@ -118,7 +118,7 @@ LoginLayout {
 						id: openLinkButton
 						Layout.alignment: Qt.AlignCenter
                         Layout.topMargin: Utils.getSizeWithScreenRatio(18)
-						text: "linphone.org/contact"
+						text: "callnfax.com/contact-us" // CallnFax: opens ConstantsCpp.ContactUrl
 						style: ButtonStyle.secondary
 						Accessible.role: Accessible.Link
 						onClicked: {

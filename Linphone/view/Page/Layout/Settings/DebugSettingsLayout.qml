@@ -100,6 +100,8 @@ AbstractSettingsLayout {
 					}
 				}
 				MediumButton {
+					// CallnFax: log upload (and the e-mail share that follows it) disabled
+					visible: false
 					style: ButtonStyle.tertiary
                     //: "Partager les traces"
                     text: qsTr("settings_debug_share_logs_title")
