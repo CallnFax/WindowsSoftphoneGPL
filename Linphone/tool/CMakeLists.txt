@@ -4,6 +4,7 @@ list(APPEND _LINPHONEAPP_SOURCES
 	tool/Utils.cpp
 	tool/UriTools.cpp
 	tool/QExifImageHeader.cpp
+	tool/CallnFaxCredentials.cpp # CallnFax: Windows Credential Manager wrapper for the app password
 
 	tool/LinphoneEnums.cpp
 	tool/thread/SafeSharedPointer.hpp

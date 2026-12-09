@@ -677,7 +677,7 @@
         <location filename="../../core/App.cpp" line="660"/>
         <source>info_popup_configuration_failed_message</source>
         <extracomment>Remote provisioning failed : %1</extracomment>
-        <translation>Configuración remota fallida: %1</translation>
+        <translation>Este enlace de configuración no ha funcionado. Puede que ya se haya usado o que haya caducado. Pida un enlace nuevo a CallnFax. (%1)</translation>
     </message>
     <message>
         <location filename="../../core/App.cpp" line="654"/>
@@ -3569,6 +3569,16 @@ Error</extracomment>
         <source>copied</source>
         <translation>Copiado</translation>
     </message>
+    <message>
+        <source>callnfax_gate_last_confirmed_title</source>
+        <extracomment>&quot;CallnFax account last confirmed&quot;</extracomment>
+        <translation>Última confirmación de la cuenta de CallnFax</translation>
+    </message>
+    <message>
+        <source>callnfax_gate_never</source>
+        <extracomment>&quot;Not yet&quot;</extracomment>
+        <translation>Todavía no</translation>
+    </message>
 </context>
 <context>
     <name>DecoratedTextField</name>
@@ -4480,6 +4490,11 @@ Error</extracomment>
         <location filename="../../view/Page/Window/Main/MainWindow.qml" line="255"/>
         <source>cancel</source>
         <translation>Cancelar</translation>
+    </message>
+    <message>
+        <source>callnfax_gate_offline_banner</source>
+        <extracomment>&quot;Please connect to the internet so CallnFax can confirm your account.&quot;</extracomment>
+        <translation>Conéctese a Internet para que CallnFax pueda confirmar su cuenta.</translation>
     </message>
 </context>
 <context>
@@ -5627,6 +5642,36 @@ Pour les activer dans un projet commercial, merci de nous contacter.</source>
         <source>login_id</source>
         <extracomment>&quot;Authentication ID (if different)&quot;</extracomment>
         <translation>ID de autenticación (si es diferente)</translation>
+    </message>
+    <message>
+        <source>callnfax_setup_with_link</source>
+        <extracomment>&quot;Set up with link&quot;</extracomment>
+        <translation>Configurar con enlace</translation>
+    </message>
+    <message>
+        <source>callnfax_setup_link_text</source>
+        <extracomment>&quot;Paste the setup link from your CallnFax welcome email&quot;</extracomment>
+        <translation>Pegue el enlace de configuración de su correo de bienvenida de CallnFax</translation>
+    </message>
+    <message>
+        <source>callnfax_setup_link_invalid</source>
+        <extracomment>&quot;This link isn't a CallnFax setup link.&quot;</extracomment>
+        <translation>Este enlace no es un enlace de configuración de CallnFax.</translation>
+    </message>
+    <message>
+        <source>callnfax_setup_link_label</source>
+        <extracomment>&quot;Setup link&quot;</extracomment>
+        <translation>Enlace de configuración</translation>
+    </message>
+    <message>
+        <source>callnfax_setup_link_missing</source>
+        <extracomment>&quot;Please paste your setup link.&quot;</extracomment>
+        <translation>Pegue su enlace de configuración.</translation>
+    </message>
+    <message>
+        <source>callnfax_setup_link_need</source>
+        <extracomment>&quot;Don't have a setup link? Contact CallnFax&quot;</extracomment>
+        <translation>¿No tiene un enlace de configuración? Contacte con CallnFax</translation>
     </message>
 </context>
 <context>
@@ -7655,6 +7700,79 @@ Failed to create 1-1 conversation with %1 !</extracomment>
         <location filename="../../view/Control/Display/Contact/Voicemail.qml" line="30"/>
         <source>voicemail_accessible_name</source>
         <translation>Buzón de voz</translation>
+    </message>
+</context>
+<context>
+    <name>CallnFaxGatePage</name>
+    <message>
+        <source>callnfax_gate_title</source>
+        <extracomment>&quot;Sign in to your CallnFax account&quot;</extracomment>
+        <translation>Inicie sesión en su cuenta de CallnFax</translation>
+    </message>
+    <message>
+        <source>callnfax_gate_username</source>
+        <extracomment>&quot;CallnFax username&quot;</extracomment>
+        <translation>Nombre de usuario de CallnFax</translation>
+    </message>
+    <message>
+        <source>callnfax_gate_app_password</source>
+        <extracomment>&quot;CallnFax app password&quot;</extracomment>
+        <translation>Contraseña de aplicación de CallnFax</translation>
+    </message>
+    <message>
+        <source>callnfax_gate_password_help</source>
+        <extracomment>&quot;This is your CallnFax App Password, not your website password or your phone (SIP) password.&quot;</extracomment>
+        <translation>Esta es su contraseña de aplicación de CallnFax, no la contraseña del sitio web ni la de su teléfono (SIP).</translation>
+    </message>
+    <message>
+        <source>callnfax_gate_how_to_get</source>
+        <extracomment>&quot;How do I get an App Password?&quot;</extracomment>
+        <translation>¿Cómo obtengo una contraseña de aplicación?</translation>
+    </message>
+    <message>
+        <source>callnfax_gate_continue</source>
+        <extracomment>&quot;Continue&quot;</extracomment>
+        <translation>Continuar</translation>
+    </message>
+    <message>
+        <source>callnfax_gate_rejected</source>
+        <extracomment>&quot;Username or app password not recognised&quot;</extracomment>
+        <translation>Nombre de usuario o contraseña de aplicación no reconocidos</translation>
+    </message>
+    <message>
+        <source>callnfax_gate_wait</source>
+        <extracomment>&quot;Too many attempts. Please wait %1 seconds and try again.&quot;</extracomment>
+        <translation>Demasiados intentos. Espere %1 segundos y vuelva a intentarlo.</translation>
+    </message>
+    <message>
+        <source>callnfax_gate_unreachable</source>
+        <extracomment>&quot;Can't reach callnfax.com right now. Check your internet connection and try again.&quot;</extracomment>
+        <translation>No se puede conectar con callnfax.com en este momento. Compruebe su conexión a Internet y vuelva a intentarlo.</translation>
+    </message>
+    <message>
+        <source>callnfax_gate_offline_locked</source>
+        <extracomment>&quot;CallnFax couldn't confirm your account for 14 days. Connect to the internet; the app unlocks as soon as your account is confirmed.&quot;</extracomment>
+        <translation>CallnFax no ha podido confirmar su cuenta durante 14 días. Conéctese a Internet; la aplicación se desbloqueará en cuanto se confirme su cuenta.</translation>
+    </message>
+    <message>
+        <source>callnfax_gate_rejected_locked</source>
+        <extracomment>&quot;Your CallnFax app password is no longer accepted. Please sign in again.&quot;</extracomment>
+        <translation>Su contraseña de aplicación de CallnFax ya no se acepta. Inicie sesión de nuevo.</translation>
+    </message>
+    <message>
+        <source>callnfax_gate_checking</source>
+        <extracomment>&quot;Confirming your CallnFax account…&quot;</extracomment>
+        <translation>Confirmando su cuenta de CallnFax…</translation>
+    </message>
+    <message>
+        <source>callnfax_gate_store_failed</source>
+        <extracomment>&quot;Your app password couldn't be saved in Windows Credential Manager. Please try again.&quot;</extracomment>
+        <translation>No se pudo guardar su contraseña de aplicación en el Administrador de credenciales de Windows. Inténtelo de nuevo.</translation>
+    </message>
+    <message>
+        <source>callnfax_gate_missing_fields</source>
+        <extracomment>&quot;Please enter your CallnFax username and app password.&quot;</extracomment>
+        <translation>Introduzca su nombre de usuario de CallnFax y su contraseña de aplicación.</translation>
     </message>
 </context>
 </TS>

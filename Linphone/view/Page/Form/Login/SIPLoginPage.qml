@@ -4,6 +4,7 @@ import QtQuick.Controls.Basic as Control
 import Linphone
 import ConstantsCpp
 import SettingsCpp
+import UtilsCpp
 import 'qrc:/qt/qml/Linphone/view/Control/Tool/Helper/utils.js' as Utils
 import 'qrc:/qt/qml/Linphone/view/Style/buttonStyle.js' as ButtonStyle
 
@@ -12,7 +13,22 @@ LoginLayout {
 	signal goBack()
 	signal goToRegister()
 	property bool showBackButton: false
-	
+
+	// CallnFax: accounts are set up only with a setup link from the CallnFax Account Manager.
+	// Accepted: https://dat.cnfax.info/… and https://<space>.dat.cnfax.info/… (custom Flexisip spaces).
+	// Nothing may follow the host name except a path, so "dat.cnfax.info.example.com" or "dat.cnfax.info@x" fail.
+	function isCallnFaxSetupLink(link) {
+		return /^https:\/\/([a-z0-9]([a-z0-9-]*[a-z0-9])?\.)*dat\.cnfax\.info(\/\S*)?$/i.test(link)
+	}
+	// Returns the message to show, or "" when the link can be applied
+	function setupLinkProblem(link) {
+		//: "Please paste your setup link."
+		if (link.length === 0) return qsTr("callnfax_setup_link_missing")
+		//: "This link isn't a CallnFax setup link."
+		if (!isCallnFaxSetupLink(link)) return qsTr("callnfax_setup_link_invalid")
+		return ""
+	}
+
 	titleContent: [
 		RowLayout {
             Layout.leftMargin: Utils.getSizeWithScreenRatio(119)
@@ -184,6 +200,8 @@ LoginLayout {
 					Layout.preferredWidth: Utils.getSizeWithScreenRatio(360)
 					Layout.fillHeight: true
 					ColumnLayout {
+						// CallnFax: manual sign-in (username, password, display name) hidden; set-up is by link only
+						visible: false
 						spacing: Utils.getSizeWithScreenRatio(22)
 						// alignment item
 						Item {
@@ -308,6 +326,7 @@ LoginLayout {
 
 					BigButton {
 						id: connectionButton
+						visible: false // CallnFax: manual sign-in hidden; set-up is by link only
 						Layout.topMargin: Utils.getSizeWithScreenRatio(15)
 						style: ButtonStyle.main
 						property Item tabTarget
@@ -383,7 +402,104 @@ LoginLayout {
 							}
 						}
 					}
-					
+					// CallnFax: set up with a link from the CallnFax welcome email (the only way to add the account)
+					ColumnLayout {
+						Layout.fillWidth: true
+						spacing: Utils.getSizeWithScreenRatio(10)
+						FormItemLayout {
+							//: "Setup link"
+							label: qsTr("callnfax_setup_link_label")
+							mandatory: true
+							Layout.fillWidth: true
+							contentItem: TextField {
+								id: setupLinkEdit
+								width: parent.width
+								placeholderText: "https://dat.cnfax.info/…"
+								Accessible.name: qsTr("callnfax_setup_link_label")
+								onTextChanged: setupLinkError.text = ""
+								Keys.onReturnPressed: setupLinkButton.apply()
+								Keys.onEnterPressed: setupLinkButton.apply()
+								KeyNavigation.down: setupLinkButton
+							}
+						}
+						Text {
+							Layout.fillWidth: true
+							wrapMode: Text.WordWrap
+							color: DefaultStyle.main2_600
+							//: "Paste the setup link from your CallnFax welcome email"
+							text: qsTr("callnfax_setup_link_text")
+							font {
+								pixelSize: Typography.p2.pixelSize
+								weight: Typography.p2.weight
+							}
+						}
+						Text {
+							id: setupLinkError
+							Layout.fillWidth: true
+							visible: text.length > 0
+							wrapMode: Text.WordWrap
+							color: DefaultStyle.danger_500_main
+							Accessible.role: Accessible.AlertMessage
+							Accessible.name: text
+							font {
+								pixelSize: Typography.p2.pixelSize
+								weight: Typography.p2.weight
+							}
+						}
+						BigButton {
+							id: setupLinkButton
+							Layout.topMargin: Utils.getSizeWithScreenRatio(15)
+							style: ButtonStyle.main
+							//: "Set up with link"
+							text: qsTr("callnfax_setup_with_link")
+							function apply() {
+								var link = setupLinkEdit.text.trim()
+								var problem = mainItem.setupLinkProblem(link)
+								if (problem.length > 0) {
+									setupLinkError.text = problem
+									return
+								}
+								console.info("[CallnFax] Applying a CallnFax setup link")
+								UtilsCpp.useFetchConfig(link) // the app's existing remote provisioning
+							}
+							onClicked: apply()
+							KeyNavigation.up: setupLinkEdit
+							KeyNavigation.down: needLinkText
+						}
+						// styled as a web link, like "How do I get an App Password?" on the CallnFax sign-in screen
+						Text {
+							id: needLinkText
+							Layout.topMargin: Utils.getSizeWithScreenRatio(5)
+							//: "Don't have a setup link? Contact CallnFax"
+							text: qsTr("callnfax_setup_link_need")
+							color: "#0B6BCB"
+							font {
+								pixelSize: Typography.p2.pixelSize
+								weight: Typography.p2.weight
+								underline: needLinkArea.containsMouse || needLinkText.activeFocus
+							}
+							activeFocusOnTab: true
+							Accessible.role: Accessible.Link
+							Accessible.name: text
+							Accessible.focusable: true
+							Accessible.onPressAction: Qt.openUrlExternally(ConstantsCpp.ContactUrl)
+							Keys.onPressed: (event) => {
+								if (event.key === Qt.Key_Space || event.key === Qt.Key_Enter || event.key === Qt.Key_Return) {
+									Qt.openUrlExternally(ConstantsCpp.ContactUrl)
+									event.accepted = true
+								}
+							}
+							KeyNavigation.up: setupLinkButton
+							MouseArea {
+								id: needLinkArea
+								anchors.fill: parent
+								hoverEnabled: true
+								cursorShape: Qt.PointingHandCursor
+								onClicked: Qt.openUrlExternally(ConstantsCpp.ContactUrl)
+							}
+						}
+					}
+
 					Item {
 						Layout.fillHeight: true
 					}

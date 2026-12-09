@@ -192,9 +192,23 @@ AbstractSettingsLayout {
 					text: qsTr("settings_debug_copy_tooltip")
 				}
 			}
+			HelpIconLabelButton {
+				// CallnFax: when callnfax.com last confirmed the CallnFax account (date only, no secrets)
+				iconSize: Utils.getSizeWithScreenRatio(24)
+				iconSource: AppIcons.info
+				//: "CallnFax account last confirmed"
+				title: qsTr("callnfax_gate_last_confirmed_title")
+				subTitle: {
+					var window = UtilsCpp.getMainWindow()
+					var confirmed = window ? window.callnfaxLastConfirmed : 0
+					return confirmed > 0 ? new Date(confirmed).toLocaleString(Qt.locale(), Locale.ShortFormat)
+						//: "Not yet"
+						: qsTr("callnfax_gate_never")
+				}
+			}
 		}
 	}
-	
+
 	Connections {
 		target: SettingsCpp
 		function onLogsUploadTerminated(status, url) {

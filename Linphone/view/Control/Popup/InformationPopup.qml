@@ -75,7 +75,7 @@ Popup {
 	}
 	Timer {
 		id: autoClosePopup
-		interval: 5000
+		interval: mainItem.isSuccess ? 5000 : 12000 // CallnFax: error messages stay longer (12 s) so they can be read
 		onTriggered: {
 			var focusItem = mainItem.contentItem.Window.activeFocusItem
 			if (focusItem && Utils.isDescendant(focusItem, descriptionLinks))

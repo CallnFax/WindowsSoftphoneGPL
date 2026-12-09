@@ -139,6 +139,8 @@ list(APPEND _LINPHONEAPP_QML_FILES
 	view/Page/Form/Contact/ContactSharedFiles.qml
 	view/Page/Form/Login/LoginPage.qml
 	view/Page/Form/Login/SIPLoginPage.qml
+	view/Page/Form/Login/CallnFaxGate.qml
+	view/Page/Form/Login/CallnFaxGatePage.qml
 	view/Page/Form/Meeting/AddParticipantsForm.qml
 	view/Page/Form/Meeting/MeetingForm.qml
 	view/Page/Form/Register/RegisterCheckingPage.qml

@@ -16,6 +16,10 @@ if (Get-Process callnfax -ErrorAction SilentlyContinue) {
     throw 'CallnFax is still running. Quit it first (menu > Quit the app), then run this again.'
 }
 if (-not (Test-Path $exe)) { throw "Built app not found: $exe" }
+# Check the drive first: without D:, Get-ChildItem -Directory fails with an unclear parameter error.
+if (-not (Test-Path 'D:\')) {
+    throw 'Plug in the backup drive (D:), then run this again.'
+}
 if (-not (Get-ChildItem 'D:\Backups' -Directory -Filter 'linphone-profile-*' -ErrorAction SilentlyContinue)) {
     throw 'No Linphone profile backup found in D:\Backups. Run Backup-LinphoneProfile.ps1 first.'
 }

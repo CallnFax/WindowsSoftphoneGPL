@@ -16,6 +16,9 @@ QtObject {
 	property string splashscreenLogo: "image://internal/splashscreen-logo.svg"
 	// CallnFax: splash artwork for the navy splash background (glow logo; never used below 64 px)
 	property string splashscreenLogoForDark: "image://internal/callnfax-logo-for-dark.png"
+	// CallnFax: brand kit "Landscape (Windows)" splash, and its globe faded for the opening screens' background
+	property string callnfaxSplashLandscape: "image://internal/callnfax-splash-landscape.png"
+	property string callnfaxGlobeFaded: "image://internal/callnfax-globe-faded.png"
 	property string eyeHide: "image://internal/eye.svg"
 	property string eyeShow: "image://internal/eye-slash.svg"
 	property string downArrow: "image://internal/caret-down.svg"

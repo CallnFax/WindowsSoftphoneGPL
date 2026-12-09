@@ -25,6 +25,8 @@ notify_each_friend_individually_when_presence_received=0
 hide_empty_chat_rooms=1
 # CallnFax: no update check against download.linphone.org
 version_check_url_root=
+# CallnFax: forget a setup link once applied (Account Manager links work once only)
+transient_provisioning=1
 
 [net]
 # CallnFax: no STUN server (Flexisip MediaRelay on dat.cnfax.info handles NAT; no third-party STUN)

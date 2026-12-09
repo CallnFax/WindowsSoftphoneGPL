@@ -140,6 +140,18 @@ Rectangle {
 		}
 	}
 
+	// CallnFax: the brand globe, faded, along the bottom of the welcome and sign-in screens (decoration only)
+	Image {
+		anchors.left: parent.left
+		anchors.right: parent.right
+		anchors.bottom: parent.bottom
+		height: width * 381 / 1672
+		source: AppIcons.callnfaxGlobeFaded
+		fillMode: Image.Stretch
+		smooth: true
+		Accessible.ignored: true
+	}
+
 	ColumnLayout {
 		anchors.fill: parent
         spacing: 0
