@@ -23,6 +23,8 @@ affiliated with or endorsed by Belledonne Communications.
   app and every submodule at the exact commit used, without git history. Left out are 2,107 files that the
   libraries themselves exclude from source archives: barcode test images, git settings, old draft documents
   and one Opus maintenance script. None of them is needed for the build.
+- **Downloaded parts:** `CallnFax-1.0.0-third-party-downloads.tar.gz` on the same page holds our own copies of
+  the six parts that the build downloads, see "Downloaded during the build" below.
 
 To see every change made to Linphone, compare the two tags: `git diff 6.2.5 v1.0.0`.
 
@@ -120,7 +122,9 @@ libxml2 and zlib), is in the submodule `external/linphone-sdk`. Each library kee
 **Crashpad** is included from the submodule `external/google/crashpad` (Apache License 2.0). CallnFax has no crash upload address.
 
 **Downloaded during the build.** These parts are not in this repository or in the source archive. The build
-fetches exactly these versions:
+fetches exactly these versions. Unmodified copies are in `CallnFax-1.0.0-third-party-downloads.tar.gz` on the
+[v1.0.0 release page](https://github.com/CallnFax/WindowsSoftphoneGPL/releases/tag/v1.0.0); its `README.txt`
+says where each part belongs.
 
 | Part | Version | Source |
 |---|---|---|
@@ -130,3 +134,6 @@ fetches exactly these versions:
 | googletest (Crashpad tests) | `3983f67e32fb3e9294487b9d4f9586efa6e5d088` | <https://chromium.googlesource.com/external/github.com/google/googletest> |
 | libFuzzer (Crashpad tests) | `fda403cf93ecb8792cb1d061564d89a6553ca020` | <https://chromium.googlesource.com/chromium/llvm-project/compiler-rt/lib/fuzzer> |
 | RNNoise model data | `0a8755f8e2d8…` (full name in `external/linphone-sdk/external/rnnoise/model_version`) | <https://download.linphone.org/files/> |
+
+The Crashpad build also downloads Google's own build tools (a compiler, `gn`, `ninja` and their settings). They
+only do the building and are not part of CallnFax.
