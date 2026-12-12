@@ -98,11 +98,9 @@ elseif(WIN32)
     #####################################################
     # Clean all unwanted files to package.
     #####################################################
-    if(@ENABLE_BUGSPLAT_SYMBOLS_UPLOAD@)
-        remove_file("${CPACK_TEMPORARY_INSTALL_DIRECTORY}/*/*.pdb")
-    else()
-        remove_file("${CPACK_TEMPORARY_INSTALL_DIRECTORY}/*/Qt*.pdb")
-    endif()
+    # CallnFax: never ship debug symbols (.pdb, about 900 MB installed). They stay in the build output
+    # (OUTPUT/bin and OUTPUT/lib); archive them with each release to be able to read crash reports.
+    remove_file("${CPACK_TEMPORARY_INSTALL_DIRECTORY}/*.pdb")
 
     if(@ENABLE_WINDOWS_MSI@)
         file(GLOB_RECURSE PACKAGE_DIRECTORIES LIST_DIRECTORIES true "${CPACK_TEMPORARY_INSTALL_DIRECTORY}/*")
