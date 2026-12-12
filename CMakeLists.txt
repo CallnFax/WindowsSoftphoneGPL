@@ -77,6 +77,9 @@ set(LINPHONEAPP_APPLICATION_NAME "CallnFax" CACHE STRING "Application name" )
 set(LINPHONEAPP_EXECUTABLE_NAME "callnfax" CACHE STRING "Executable name" )
 # CallnFax: the ONE switch for link handlers (sip:, sips:, tel:, callto:, callnfax-*:) in the Windows installer.
 # OFF while stock Linphone is installed on the same PC; turn ON for the customer release.
+# CallnFax: product version, shown as "1.0.0 (based on Linphone 6.2.5)" and used for the installer name
+# (CallnFax-Setup-1.0.0.exe). Replaces the git-describe version of the Linphone base.
+set(LINPHONEAPP_VERSION "1.0.0")
 option(CALLNFAX_REGISTER_LINK_HANDLERS "Register sip/sips/tel/callto link handlers in the Windows installer" OFF)
 
 # Include application_info.cmake here as the LINPHONEAPP_APPLICATION_NAME variable must be known as it is set to the APPLICATION_NAME variable.

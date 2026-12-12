@@ -106,7 +106,8 @@ AbstractMainPage {
 					actionable: false
 					//: "Version"
 					title: qsTr("help_about_version_title")
-					subTitle: AppCpp.shortApplicationVersion
+					//: "%1 (based on Linphone 6.2.5)"
+					subTitle: qsTr("callnfax_version_text").arg(AppCpp.shortApplicationVersion)
 				}
 				Item{Layout.fillWidth: true}
 				MediumButton {

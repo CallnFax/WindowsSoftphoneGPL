@@ -425,6 +425,13 @@ void App::connectCoreModel() {
 	    &CoreModel::configuringStatus, [this](const std::shared_ptr<linphone::Core> &core,
 	                                          linphone::ConfiguringState status, const std::string &message) {
 		    mustBeInLinphoneThread(log().arg(Q_FUNC_INFO));
+		    // CallnFax: forget a setup link that didn't work (already used, expired or unreachable), so it is not
+		    // fetched again at every start. A link that works is already forgotten ([misc] transient_provisioning=1).
+		    // An empty value clears [misc] config-uri (and its headers) in the SDK.
+		    if (status == linphone::ConfiguringState::Failed && core) {
+			    lInfo() << log().arg("[CallnFax] Forgetting a setup link that didn't work");
+			    core->setProvisioningUri("");
+		    }
 		    if (mIsRestarting && status == linphone::ConfiguringState::Failed) {
 			    mCoreModelConnection->invokeToCore([this, message]() {
 				    mustBeInMainThread(log().arg(Q_FUNC_INFO));

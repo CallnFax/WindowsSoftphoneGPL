@@ -4114,6 +4114,11 @@ Vous êtes sur le point d’appeler “%1” voulez vous continuer ?</translatio
 <context>
     <name>DebugSettingsLayout</name>
     <message>
+        <source>callnfax_version_text</source>
+        <extracomment>&quot;%1 (based on Linphone 6.2.5)&quot;, %1 is the CallnFax version</extracomment>
+        <translation>%1 (basé sur Linphone 6.2.5)</translation>
+    </message>
+    <message>
         <location filename="../../view/Page/Layout/Settings/DebugSettingsLayout.qml" line="33"/>
         <source>settings_debug_clean_logs_message</source>
         <extracomment>&quot;Les traces de débogage seront supprimées. Souhaitez-vous continuer ?&quot;</extracomment>
@@ -4686,6 +4691,11 @@ Expiration : %1</translation>
 <context>
     <name>HelpPage</name>
     <message>
+        <source>callnfax_version_text</source>
+        <extracomment>&quot;%1 (based on Linphone 6.2.5)&quot;, %1 is the CallnFax version</extracomment>
+        <translation>%1 (basé sur Linphone 6.2.5)</translation>
+    </message>
+    <message>
         <source>callnfax_about_based_on_linphone</source>
         <extracomment>&quot;Based on Linphone by Belledonne Communications, GPLv3&quot;</extracomment>
         <translation>Basé sur Linphone de Belledonne Communications, GPLv3</translation>
@@ -4958,6 +4968,11 @@ Expiration : %1</translation>
 </context>
 <context>
     <name>LoginLayout</name>
+    <message>
+        <source>callnfax_version_text</source>
+        <extracomment>&quot;%1 (based on Linphone 6.2.5)&quot;, %1 is the CallnFax version</extracomment>
+        <translation>%1 (basé sur Linphone 6.2.5)</translation>
+    </message>
     <message>
         <source>callnfax_about_based_on_linphone</source>
         <extracomment>&quot;Based on Linphone by Belledonne Communications, GPLv3&quot;</extracomment>

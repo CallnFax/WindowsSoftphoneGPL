@@ -48,6 +48,7 @@ Item {
 		property int failedAttempts: 0
 		property real waitUntil: 0
 		property int accountDisabledByGate: 0 // 0/1 (an int reads back reliably from the .ini file)
+		property string lastUsername: "" // Not a secret: shown again on the sign-in screen after a rejection.
 	}
 
 	function now() {
@@ -64,7 +65,17 @@ Item {
 		showOfflineBanner = false
 		unlocked = false
 	}
+	// Remember the CallnFax username (never the app password) so the sign-in screen can show it again.
+	function rememberUsername() {
+		var user = CallnFaxCredentialsCpp.username()
+		if (user.length > 0) gateState.lastUsername = user
+	}
+	function rememberedUsername() {
+		var user = CallnFaxCredentialsCpp.username()
+		return user.length > 0 ? user : gateState.lastUsername
+	}
 	function setConfirmed() {
+		rememberUsername()
 		gateState.lastConfirmed = now()
 		gateState.failedAttempts = 0
 		gateState.waitUntil = 0
@@ -121,6 +132,7 @@ Item {
 			if (status === 200) {
 				setConfirmed()
 			} else if (status === 401) {
+				rememberUsername()
 				CallnFaxCredentialsCpp.remove()
 				setLocked("rejected")
 			} else {

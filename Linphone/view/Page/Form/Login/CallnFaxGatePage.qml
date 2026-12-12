@@ -54,7 +54,7 @@ LoginLayout {
 
 	Component.onCompleted: {
 		updateStatusFromLockReason()
-		var storedUser = CallnFaxCredentialsCpp.username()
+		var storedUser = gate ? gate.rememberedUsername() : CallnFaxCredentialsCpp.username()
 		if (storedUser.length > 0) usernameEdit.text = storedUser
 		updateWait()
 		if (remainingWaitSeconds > 0) waitTimer.start()

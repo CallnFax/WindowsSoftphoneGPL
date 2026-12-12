@@ -100,7 +100,8 @@ Rectangle {
 					imageSource: AppIcons.info
                     //: "Version"
                     title: qsTr("help_about_version_title")
-					text: Qt.application.version
+					//: "%1 (based on Linphone 6.2.5)"
+					text: qsTr("callnfax_version_text").arg(Qt.application.version)
 				}
 				AboutLine {
 					imageSource: AppIcons.checkSquareOffset

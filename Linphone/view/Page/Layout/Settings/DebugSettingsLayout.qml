@@ -128,9 +128,10 @@ AbstractSettingsLayout {
 				//: "Version de l'application"
 				title: qsTr("settings_debug_app_version_title")
 				iconSource: AppIcons.appWindow
-				subTitle: AppCpp.applicationVersion + ' ('+ AppCpp.gitBranchName + ')'
+				//: "%1 (based on Linphone 6.2.5)"
+				subTitle: qsTr("callnfax_version_text").arg(AppCpp.applicationVersion)
 				onClicked: {
-					var success = UtilsCpp.copyToClipboard(AppCpp.applicationVersion)
+					var success = UtilsCpp.copyToClipboard(subTitle)
 					if (success) {
 						//: Copied
 						UtilsCpp.showInformationPopup(qsTr("copied"),

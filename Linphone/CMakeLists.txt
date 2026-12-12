@@ -264,4 +264,8 @@ if (WIN32)
 			install(FILES "$<TARGET_PDB_FILE:${T}>" DESTINATION ${CMAKE_INSTALL_BINDIR})
 		endforeach ()
 	endif()
+	# CallnFax: bundle bzip2 next to callnfax.exe so it is never downloaded (see data/tools/windows/bzip2/README.txt).
+	set(CALLNFAX_BZIP2_DIR "${CMAKE_CURRENT_SOURCE_DIR}/data/tools/windows/bzip2")
+	install(PROGRAMS "${CALLNFAX_BZIP2_DIR}/bzip2.exe" "${CALLNFAX_BZIP2_DIR}/libbz2-1.dll" DESTINATION ${CMAKE_INSTALL_BINDIR})
+	install(FILES "${CALLNFAX_BZIP2_DIR}/LICENSE.txt" DESTINATION ${CMAKE_INSTALL_BINDIR} RENAME bzip2-LICENSE.txt)
 endif()
