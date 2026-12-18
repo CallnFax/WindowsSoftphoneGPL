@@ -96,8 +96,8 @@ ColumnLayout {
 					anchors.fill: parent
 					anchors.margins: 6
 					visible: !titleMainItem.isEditingSubject
-					text: UtilsCpp.encodeEmojiToQmlRichFormat(mainItem.chatGui.core.title) || ""
-					textFormat: Text.RichText
+					text: mainItem.chatGui.core.title || ""
+					textFormat: Text.PlainText // CallnFax: someone else can choose this name
 					color: DefaultStyle.main2_700
 					wrapMode: Text.Wrap
 					horizontalAlignment: Text.AlignHCenter

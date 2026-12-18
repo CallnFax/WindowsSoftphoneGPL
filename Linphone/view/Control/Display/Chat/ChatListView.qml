@@ -299,8 +299,12 @@ ListView {
 						Layout.fillWidth: true
 						maximumLineCount: 1
 						visible: !remoteComposingInfo.visible
-						text: modelData ? modelData.core.lastMessageText : ""
-                        textFormat: Text.AutoText
+						// CallnFax: the sender writes this text, so never read it as HTML: a picture in it would load by itself.
+						// Only our own "message deleted" text has <i> tags.
+						property string fullText: modelData ? modelData.core.lastMessageText : ""
+						text: fullText.replace(/^<i>(.*)<\/i>$/, "$1")
+						textFormat: Text.PlainText
+						font.italic: text !== fullText
 						color: DefaultStyle.main2_400
 						font {
 							pixelSize: Typography.p1.pixelSize

@@ -503,10 +503,12 @@ FocusScope {
                                 spacing: 0
                                 visible: mainItem.chatMessage && (mainItem.replyingToMessage || mainItem.editingMessage)
                                 Text {
+                                    // CallnFax: the sender chooses this name, so never read it as HTML
+                                    readonly property string safeName: mainItem.chatMessage ? mainItem.chatMessage.core.fromName.replace(/&/g, "&amp;").replace(/</g, "&lt;") : ""
                                     Layout.fillWidth: true
                                     //: Reply to %1
                                     text: mainItem.replyingToMessage ?
-                                    	(mainItem.chatMessage ? qsTr("reply_to_label").arg(UtilsCpp.boldTextPart(mainItem.chatMessage.core.fromName, mainItem.chatMessage.core.fromName)) : "")
+                                    	(mainItem.chatMessage ? qsTr("reply_to_label").arg(UtilsCpp.boldTextPart(safeName, safeName)) : "")
                                     	: qsTr("conversation_editing_message_title")
                                     color: DefaultStyle.main2_500_main
                                     textFormat: Text.RichText

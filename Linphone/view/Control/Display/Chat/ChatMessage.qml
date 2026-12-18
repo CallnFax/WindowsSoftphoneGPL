@@ -319,8 +319,9 @@ Control.Control {
                             color: DefaultStyle.info_800_main
                             Layout.fillWidth: true
                             Layout.fillHeight: true
-                            text: mainItem.chatMessage.core.text
-                            textFormat: Text.RichText
+                            // CallnFax: plain text. This item also exists, hidden, for messages that aren't deleted.
+                            text: mainItem.chatMessage.core.text.replace(/^<i>(.*)<\/i>$/, "$1")
+                            textFormat: Text.PlainText
                         }
                         ChatMessageContent {
                             id: chatBubbleContent
@@ -456,8 +457,8 @@ Control.Control {
                             delegate: RowLayout {
                                 spacing: Utils.getSizeWithScreenRatio(3)
                                 Text {
-                                    text: UtilsCpp.encodeEmojiToQmlRichFormat(modelData.body)
-                                    textFormat: Text.RichText
+                                    text: modelData.body
+                                    textFormat: Text.PlainText // CallnFax: the sender writes this text
                                     font {
                                         pixelSize: Utils.getSizeWithScreenRatio(15)
                                         weight: Utils.getSizeWithScreenRatio(400)

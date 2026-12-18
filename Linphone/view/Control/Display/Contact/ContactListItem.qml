@@ -105,7 +105,8 @@ FocusScope {
                     visible: mainItem.showDisplayName
                     Layout.fillWidth: true
                     Layout.preferredHeight: visible ? implicitHeight: 0
-                    text: UtilsCpp.boldTextPart(UtilsCpp.encodeEmojiToQmlRichFormat((mainItem.displayName)),
+                    // CallnFax: a caller or sender can choose this name, so "<" never starts an HTML tag
+                    text: UtilsCpp.boldTextPart(UtilsCpp.encodeEmojiToQmlRichFormat(mainItem.displayName.replace(/</g, "&lt;")),
                                                 mainItem.highlightText)
                     textFormat: Text.RichText
                     font {
@@ -123,7 +124,7 @@ FocusScope {
                     property string address: SettingsCpp.hideSipAddresses
                         ? UtilsCpp.getUsername(mainItem.addressFromFilter)
                         : mainItem.addressFromFilter
-                    text: UtilsCpp.boldTextPart(address, mainItem.highlightText)
+                    text: UtilsCpp.boldTextPart(address.replace(/</g, "&lt;"), mainItem.highlightText)
                     textFormat: Text.RichText
                     maximumLineCount: 1
                     elide: Text.ElideRight

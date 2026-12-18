@@ -480,8 +480,8 @@ AbstractMainPage {
                         Text {
                             Accessible.role: Accessible.Heading
                             Accessible.name: contactDetail.contactName
-                            text: UtilsCpp.encodeEmojiToQmlRichFormat(contactDetail.contactName)
-                            textFormat: Text.RichText
+                            text: contactDetail.contactName
+                            textFormat: Text.PlainText // CallnFax: the name can come from a caller or sender
                             Layout.fillWidth: true
                             maximumLineCount: 1
                             font {

@@ -63,8 +63,8 @@ MessageInfosLayout {
 			}
 			Item{Layout.fillWidth: true}
 			Text {
-				text: UtilsCpp.encodeEmojiToQmlRichFormat(modelData.body)
-				textFormat: Text.RichText
+				text: modelData.body
+				textFormat: Text.PlainText // CallnFax: the sender writes this text
 				font {
 					pixelSize: Typography.h3.pixelSize
 					weight: Typography.p3.weight
