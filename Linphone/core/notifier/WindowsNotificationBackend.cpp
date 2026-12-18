@@ -11,6 +11,7 @@
 #include <windows.ui.notifications.h>
 
 #include <QDebug>
+#include <QRegularExpression>
 #include <iostream>
 #include <random>
 #include <string>
@@ -19,6 +20,14 @@ using namespace Microsoft::WRL;
 using namespace ABI::Windows::UI::Notifications;
 using namespace ABI::Windows::Foundation;
 using namespace Microsoft::WRL::Wrappers;
+
+// CallnFax: a sender or caller chooses the names and the text in a notification. They must stay text: not add their own
+// pictures or buttons, and not make the notification fail with characters such as "&".
+static std::wstring toXmlText(QString text) {
+	static const QRegularExpression notAllowedInXml(
+	    QStringLiteral("[\\x{0}-\\x{8}\\x{B}\\x{C}\\x{E}-\\x{1F}\\x{FFFE}\\x{FFFF}]"));
+	return text.remove(notAllowedInXml).toHtmlEscaped().toStdWString();
+}
 
 NotificationBackend::NotificationBackend(QObject *parent) : AbstractNotificationBackend(parent) {
 	connect(App::getInstance(), &App::sessionLockedChanged, this, [this] {
@@ -45,9 +54,9 @@ void NotificationBackend::sendMessageNotification(QVariantMap data) {
 		return;
 	}
 
-	auto msgTxt = data["message"].toString().toStdWString();
-	auto remoteAddress = data["remoteAddress"].toString().toStdWString();
-	auto chatRoomName = data["chatRoomName"].toString().toStdWString();
+	auto msgTxt = toXmlText(data["message"].toString());
+	auto remoteAddress = toXmlText(data["remoteAddress"].toString());
+	auto chatRoomName = toXmlText(data["chatRoomName"].toString());
 	auto chatRoomAddress = data["chatRoomAddress"].toString().toStdWString();
 	auto appIcon = Utils::getIconAsPng(Utils::getAppIcon("logo").toString()).toStdWString();
 	auto avatarUri = data["avatarUri"].toString().toStdWString();
@@ -60,17 +69,17 @@ void NotificationBackend::sendMessageNotification(QVariantMap data) {
 	                   L"            <image src=\"file:///" +
 	                   appIcon +
 	                   L"\" placement=\"appLogoOverride\"/>"
-	                   L"            <text><![CDATA[" +
+	                   L"            <text>" +
 	                   chatRoomName +
-	                   L"]]></text>"
-	                   L"            <text><![CDATA[" +
+	                   L"</text>"
+	                   L"            <text>" +
 	                   (isGroup ? remoteAddress : L"") +
-	                   L"]]></text>"
+	                   L"</text>"
 	                   L"            <group>"
 	                   L"                <subgroup>"
-	                   L"                    <text hint-style=\"body\"><![CDATA[" +
+	                   L"                    <text hint-style=\"body\">" +
 	                   msgTxt +
-	                   L"]]></text>"
+	                   L"</text>"
 	                   L"                </subgroup>"
 	                   L"            </group>"
 	                   L"        </binding>"
@@ -139,8 +148,8 @@ void NotificationBackend::sendCallNotification(QVariantMap data) {
 		return;
 	}
 
-	auto displayName = data["displayName"].toString().toStdWString();
-	auto remoteAddress = data["remoteAddress"].toString().toStdWString();
+	auto displayName = toXmlText(data["displayName"].toString());
+	auto remoteAddress = toXmlText(data["remoteAddress"].toString());
 	CallGui *call = data["call"].value<CallGui *>();
 	// int timeout = AbstractNotificationBackend::Notification[(int)NotificationType::ReceivedCall].getTimeout();
 
