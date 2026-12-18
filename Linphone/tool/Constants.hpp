@@ -119,8 +119,8 @@ public:
 	//--------------
 
 	// Max image size in bytes. (1Mb)
-	static constexpr qint64 MaxImageSize = 1024000;    // In Bytes.
-	static constexpr qint64 FileSizeLimit = 524288000; // In Bytes.
+	static constexpr qint64 MaxImageSize = 1024000;   // In Bytes.
+	static constexpr qint64 FileSizeLimit = 26214400; // In Bytes. CallnFax: 25 MB, the limit of our file server.
 	static constexpr int ThumbnailImageFileWidth = 285;
 	static constexpr int ThumbnailImageFileHeight = 345;
 

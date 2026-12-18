@@ -91,6 +91,7 @@ void ChatMessageContentList::addFiles(const QStringList &paths) {
 	int nbNotFound = 0;
 	QString lastNotFound;
 	int nbExcess = 0;
+	bool refused = false; // CallnFax: a file type or size that we don't send
 	int count = rowCount();
 
 	for (auto &path : paths) {
@@ -105,6 +106,13 @@ void ChatMessageContentList::addFiles(const QStringList &paths) {
 		if (!file.exists()) {
 			++nbNotFound;
 			lastNotFound = path;
+			continue;
+		}
+
+		// CallnFax: before anything is copied, refuse what our file server and the other apps don't accept.
+		if (!file.isFile() || file.size() == 0 || file.size() > Constants::FileSizeLimit ||
+		    !Utils::isAllowedFileType(file.fileName())) {
+			refused = true;
 			continue;
 		}
 
@@ -126,6 +134,7 @@ void ChatMessageContentList::addFiles(const QStringList &paths) {
 		finalList.append(safeFilePath);
 		fileList.append(file);
 	}
+	if (refused) Utils::showFileNotSentPopup();
 	if (nbNotFound > 0) {
 		//: Error adding file
 		Utils::showInformationPopup(tr("popup_error_title"),

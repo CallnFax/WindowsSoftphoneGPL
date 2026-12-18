@@ -157,11 +157,15 @@ void ChatMessageContentModel::openFile(const QString &name, bool wasDownloaded, 
 		downloadFile(name);
 	} else {
 		QFileInfo info(Utils::coreStringToAppString(mContent->getFilePath()));
-		showDirectory = showDirectory || !info.exists();
-		if (!QDesktopServices::openUrl(QUrl(
-		        QStringLiteral("file:///%1").arg(showDirectory ? info.absolutePath() : info.absoluteFilePath()))) &&
+		// CallnFax: only open the file types on our list. For all others, show the folder.
+		showDirectory = showDirectory || !info.exists() || !Utils::isAllowedFileType(info.fileName());
+		if (mChatMessageModel && !mChatMessageModel->getMonitor()->isOutgoing())
+			Utils::markAsFromInternet(info.absoluteFilePath());
+		// fromLocalFile: characters such as # and % in a file name must not change which file is opened.
+		if (!QDesktopServices::openUrl(
+		        QUrl::fromLocalFile(showDirectory ? info.absolutePath() : info.absoluteFilePath())) &&
 		    !showDirectory) {
-			QDesktopServices::openUrl(QUrl(QStringLiteral("file:///%1").arg(info.absolutePath())));
+			QDesktopServices::openUrl(QUrl::fromLocalFile(info.absolutePath()));
 		}
 	}
 }
@@ -181,7 +185,9 @@ bool ChatMessageContentModel::saveAs(const QString &path) {
 		if (newFile.exists()) newFile.remove();
 		result = file.copy(decodedPath);
 		if (toDelete) file.remove();
-		if (result) QDesktopServices::openUrl(QUrl(QStringLiteral("file:///%1").arg(decodedPath)));
+		// CallnFax: mark the saved file, and don't open it.
+		if (result && mChatMessageModel && !mChatMessageModel->getMonitor()->isOutgoing())
+			Utils::markAsFromInternet(decodedPath);
 	}
 
 	emit fileSavedChanged(result);

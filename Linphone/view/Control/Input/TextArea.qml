@@ -83,7 +83,7 @@ TextEdit {
 			if (link.startsWith('sip'))
 				UtilsCpp.createCall(link)
 			else
-				Qt.openUrlExternally(link)
+				UtilsCpp.openLink(link) // CallnFax: only web, email and phone links
 		}
 	}
 }

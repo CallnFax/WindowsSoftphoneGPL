@@ -7582,6 +7582,21 @@ To enable them in a commercial project, please contact us.</translation>
 </context>
 <context>
     <name>Utils</name>
+    <message>
+        <source>callnfax_file_not_opened</source>
+        <extracomment>For your safety, CallnFax doesn't open this type of file. The folder that contains it opens instead. If you didn't expect this file, delete it.</extracomment>
+        <translation>For your safety, CallnFax doesn't open this type of file. The folder that contains it opens instead. If you didn't expect this file, delete it.</translation>
+    </message>
+    <message>
+        <source>callnfax_file_not_sent</source>
+        <extracomment>This file can't be sent. You can send pictures, PDFs, sound, video, text, and Word, Excel and PowerPoint files (docx, xlsx, pptx) of up to 25 MB.</extracomment>
+        <translation>This file can't be sent. You can send pictures, PDFs, sound, video, text, and Word, Excel and PowerPoint files (docx, xlsx, pptx) of up to 25 MB.</translation>
+    </message>
+    <message>
+        <source>callnfax_link_not_opened</source>
+        <extracomment>For your safety, CallnFax opens only web, email and phone links.</extracomment>
+        <translation>For your safety, CallnFax opens only web, email and phone links.</translation>
+    </message>
     <message numerus="yes">
         <location filename="../../tool/Utils.cpp" line="2472"/>
         <source>nSeconds</source>

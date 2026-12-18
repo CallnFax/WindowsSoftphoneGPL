@@ -50,7 +50,7 @@ TextEdit {
 			UtilsCpp.openContactAtAddress(mentionAddress);
 		}
 		else
-			Qt.openUrlExternally(link)
+			UtilsCpp.openLink(link) // CallnFax: only web, email and phone links
 	}
 	// onSelectedTextChanged:{
 	// 	if(selectedText != '') lastTextSelected = selectedText

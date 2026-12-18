@@ -43,6 +43,10 @@ To see every change made to Linphone, compare the two tags: `git diff 6.2.5 v1.0
 
 **Security and calls**
 - TLS and SRTP are built in and required. Their settings are hidden.
+- Received files: only common file types open with a click. All received files are marked as "from the internet".
+- Sending: the same file types, up to 25 MB, and only if our server has set a file server.
+- Links: only web, email and phone links open.
+- Includes Linphone's own fix for a crash while downloading files (commit `b516e15b81`, without its SDK update).
 - One phone account per app. Audio codecs: Opus, PCMU and PCMA.
 
 **Linphone online services**
@@ -51,7 +55,8 @@ To see every change made to Linphone, compare the two tags: `git diff 6.2.5 v1.0
 - bzip2 is included instead of being downloaded.
 
 **Hidden for now**
-- Chat attachments, voice messages, meetings, and the network and codec settings.
+- Meetings, and the network and codec settings.
+- Chat attachments and voice messages, if no file server is set.
 
 **Windows package**
 - CallnFax version number and file details. Link handlers (`sip:`, `tel:` and similar) are off.

@@ -77,6 +77,7 @@ ChatMessageContentCore::ChatMessageContentCore(const std::shared_ptr<linphone::C
 		    chatMessageModel && chatMessageModel->getMonitor() && chatMessageModel->getMonitor()->isOutgoing();
 		bool isDownloading = !isOutgoing && mMsgState == LinphoneEnums::ChatMessageState::StateFileTransferInProgress;
 		mWasDownloaded = !isDownloading && !mIsFileTransfer && !mFilePath.isEmpty() && QFileInfo(mFilePath).isFile();
+		if (mWasDownloaded && chatMessageModel && !isOutgoing) Utils::markAsFromInternet(mFilePath); // CallnFax
 		mThumbnail = (mFilePath.isEmpty() || isDownloading)
 		                 ? QUrl()
 		                 : QUrl(QString("image://%1/%2").arg(ThumbnailProvider::ProviderId).arg(mFilePath));
@@ -150,6 +151,7 @@ void ChatMessageContentCore::setSelf(QSharedPointer<ChatMessageContentCore> me) 
 			                                //: Could not open file : unknown path %1
 			                                tr("popup_open_file_error_does_not_exist_message").arg(mFilePath), false);
 		    } else {
+			    if (!showDirectory && !Utils::isAllowedFileType(mFilePath)) Utils::showFileNotOpenedPopup();
 			    mChatMessageContentModelConnection->invokeToModel([this, showDirectory] {
 				    mChatMessageContentModel->openFile(mName, mWasDownloaded, showDirectory);
 			    });

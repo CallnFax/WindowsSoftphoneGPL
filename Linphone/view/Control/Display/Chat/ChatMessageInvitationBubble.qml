@@ -254,7 +254,7 @@ ColumnLayout {
 					text: conferenceInfo.description//encodeTextObj ? encodeTextObj.value : ""
 					Layout.fillWidth: true
 					wrapMode: Text.WordWrap
-					textFormat: Text.RichText
+					textFormat: Text.PlainText // CallnFax: the sender writes this text, so never read it as HTML
 					font: Typography.p4
 					color: DefaultStyle.main2_500_main
 					maximumLineCount: 3
@@ -264,7 +264,7 @@ ColumnLayout {
 						if (link.startsWith('sip'))
 							UtilsCpp.createCall(link)
 						else
-							Qt.openUrlExternally(link)
+							UtilsCpp.openLink(link) // CallnFax: only web, email and phone links
 					}
 					onHoveredLinkChanged: {
 						mainItem.linkHovered = hoveredLink !== ""

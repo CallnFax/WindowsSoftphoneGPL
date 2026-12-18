@@ -635,9 +635,17 @@ void CoreModel::onLogCollectionUploadProgressIndication(const std::shared_ptr<li
                                                         size_t total) {
 	emit logCollectionUploadProgressIndication(lc, offset, total);
 }
+// CallnFax: voice messages and calendar invitations download by themselves, even while their chat is closed.
+static void markReceivedFiles(const std::shared_ptr<linphone::ChatMessage> &message) {
+	if (!message || message->isOutgoing()) return;
+	for (auto &content : message->getContents())
+		Utils::markAsFromInternet(Utils::coreStringToAppString(content->getFilePath()));
+}
+
 void CoreModel::onMessageReceived(const std::shared_ptr<linphone::Core> &core,
                                   const std::shared_ptr<linphone::ChatRoom> &room,
                                   const std::shared_ptr<linphone::ChatMessage> &message) {
+	markReceivedFiles(message);
 	if (SettingsModel::getInstance()->getDisableChatFeature()) return;
 	auto receiverAccount = ToolModel::findAccount(message->getToAddress());
 	if (!receiverAccount || receiverAccount->getState() != linphone::RegistrationState::Ok) {
@@ -656,6 +664,8 @@ void CoreModel::onMessageReceived(const std::shared_ptr<linphone::Core> &core,
 void CoreModel::onMessagesReceived(const std::shared_ptr<linphone::Core> &core,
                                    const std::shared_ptr<linphone::ChatRoom> &room,
                                    const std::list<std::shared_ptr<linphone::ChatMessage>> &messages) {
+	for (auto &message : messages)
+		markReceivedFiles(message);
 	if (SettingsModel::getInstance()->getDisableChatFeature()) return;
 	std::list<std::shared_ptr<linphone::ChatMessage>> finalMessages;
 	for (auto &message : messages) {

@@ -174,6 +174,12 @@ public:
 	static bool codepointIsEmoji(uint code);
 	Q_INVOKABLE static bool isVideo(const QString &path);
 	static QString getSafeFilePath(const QString &filePath, bool *soFarSoGood);
+	// CallnFax file safety. See the functions in Utils.cpp.
+	static bool isAllowedFileType(const QString &path);
+	static void markAsFromInternet(const QString &path);
+	static void showFileNotOpenedPopup();
+	static void showFileNotSentPopup();
+	Q_INVOKABLE static void openLink(const QString &link);
 	Q_INVOKABLE static bool isAnimatedImage(const QString &path);
 	Q_INVOKABLE static bool fileExists(const QString &path);
 	Q_INVOKABLE static bool canHaveThumbnail(const QString &path);

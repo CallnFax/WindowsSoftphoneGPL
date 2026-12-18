@@ -5989,6 +5989,21 @@ Pour les activer dans un projet commercial, merci de nous contacter.</source>
 </context>
 <context>
     <name>Utils</name>
+    <message>
+        <source>callnfax_file_not_opened</source>
+        <extracomment>For your safety, CallnFax doesn't open this type of file. The folder that contains it opens instead. If you didn't expect this file, delete it.</extracomment>
+        <translation>Por su seguridad, CallnFax no abre este tipo de archivo. En su lugar se abre la carpeta que lo contiene. Si no esperaba este archivo, elimínelo.</translation>
+    </message>
+    <message>
+        <source>callnfax_file_not_sent</source>
+        <extracomment>This file can't be sent. You can send pictures, PDFs, sound, video, text, and Word, Excel and PowerPoint files (docx, xlsx, pptx) of up to 25 MB.</extracomment>
+        <translation>Este archivo no se puede enviar. Puede enviar imágenes, PDF, sonido, vídeo, texto y archivos de Word, Excel y PowerPoint (docx, xlsx, pptx) de hasta 25 MB.</translation>
+    </message>
+    <message>
+        <source>callnfax_link_not_opened</source>
+        <extracomment>For your safety, CallnFax opens only web, email and phone links.</extracomment>
+        <translation>Por su seguridad, CallnFax solo abre enlaces web, de correo electrónico y de teléfono.</translation>
+    </message>
     <message numerus="yes">
         <location filename="../../tool/Utils.cpp" line="2279"/>
         <source>nSeconds</source>

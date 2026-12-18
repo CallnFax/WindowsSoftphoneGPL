@@ -60,6 +60,7 @@
 #include <QQuickWindow>
 #include <QRandomGenerator>
 #include <QRegularExpression>
+#include <QSet>
 #include <QStandardPaths>
 #include <QSvgRenderer>
 #include <QTimer>
@@ -2240,6 +2241,13 @@ void Utils::forwardMessageTo(ChatMessageGui *message, ChatGui *chatGui) {
 		mustBeInLinphoneThread(sLog().arg(Q_FUNC_INFO));
 		auto chat = chatModel->getMonitor();
 		auto messageToForward = chatMessageModel->getMonitor();
+		for (auto &content : messageToForward->getContents()) {
+			if ((content->isFile() || content->isFileTransfer()) &&
+			    !isAllowedFileType(Utils::coreStringToAppString(content->getName()))) {
+				App::postCoreAsync([] { showFileNotSentPopup(); });
+				return;
+			}
+		}
 		auto linMessage = chatModel->createForwardMessage(messageToForward);
 		if (linMessage) {
 			linMessage->send();
@@ -2397,6 +2405,59 @@ void Utils::sendVoiceRecordingMessage(RecorderGui *recorderGui, ChatGui *chatGui
 			                     //: Failed to create message from record
 			                     tr("info_popup_send_voice_message_sending_error_message"));
 	});
+}
+
+// CallnFax: the only file types that the app sends, and opens with one click. This is the same list as on our file
+// server. Everything else is refused, so a new kind of program doesn't need a new rule.
+bool Utils::isAllowedFileType(const QString &path) {
+	static const QSet<QString> endings{"jpg",  "jpeg", "png",  "gif",  "webp", "heic", "heif", "pdf",  "mp4",
+	                                   "m4v",  "mov",  "m4a",  "mp3",  "wav",  "ogg",  "oga",  "opus", "mka",
+	                                   "smff", "docx", "xlsx", "pptx", "txt",  "vcf",  "ics"};
+	return endings.contains(QFileInfo(path).suffix().toLower());
+}
+
+// CallnFax: marks a received file as "from the internet", as browsers do. Windows and Office then show their own
+// warnings and protection.
+void Utils::markAsFromInternet(const QString &path) {
+#ifdef Q_OS_WIN
+	const QFileInfo info(path);
+	if (path.isEmpty() || !info.isFile()) return;
+	const QString stream = QDir::toNativeSeparators(info.absoluteFilePath()) + QStringLiteral(":Zone.Identifier");
+	const auto name = reinterpret_cast<const wchar_t *>(stream.utf16());
+	if (GetFileAttributesW(name) != INVALID_FILE_ATTRIBUTES) return; // Already marked
+	static constexpr char mark[] = "[ZoneTransfer]\r\nZoneId=3\r\n";
+	DWORD written = 0;
+	HANDLE file =
+	    CreateFileW(name, GENERIC_WRITE, FILE_SHARE_READ, nullptr, CREATE_ALWAYS, FILE_ATTRIBUTE_NORMAL, nullptr);
+	const bool marked =
+	    file != INVALID_HANDLE_VALUE && WriteFile(file, mark, DWORD(sizeof(mark) - 1), &written, nullptr);
+	if (file != INVALID_HANDLE_VALUE) CloseHandle(file);
+	if (!marked) lWarning() << "CallnFax: could not mark a received file as from the internet";
+#endif
+}
+
+void Utils::showFileNotOpenedPopup() {
+	//: Error
+	showInformationPopup(tr("info_popup_error_title"), tr("callnfax_file_not_opened"), false);
+}
+
+void Utils::showFileNotSentPopup() {
+	//: Error
+	showInformationPopup(tr("info_popup_error_title"), tr("callnfax_file_not_sent"), false);
+}
+
+// CallnFax: a link in a message can point to a program on this computer or on the network ("file:").
+// Only web, email and phone links are opened.
+void Utils::openLink(const QString &link) {
+	const QUrl url(link);
+	static const QSet<QString> schemes{"http", "https", "mailto", "tel"};
+	if (url.isValid() && schemes.contains(url.scheme())) {
+		QDesktopServices::openUrl(url);
+	} else {
+		lWarning() << "CallnFax: a link was not opened, scheme:" << url.scheme();
+		//: Error
+		showInformationPopup(tr("info_popup_error_title"), tr("callnfax_link_not_opened"), false);
+	}
 }
 
 bool Utils::isVideo(const QString &path) {

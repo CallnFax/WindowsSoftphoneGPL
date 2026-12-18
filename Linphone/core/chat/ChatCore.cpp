@@ -47,6 +47,7 @@ ChatCore::ChatCore(const std::shared_ptr<linphone::ChatRoom> &chatRoom) : QObjec
 	mustBeInLinphoneThread(getClassName());
 	App::getInstance()->mEngine->setObjectOwnership(this, QQmlEngine::CppOwnership);
 	mLastUpdatedTime = QDateTime::fromSecsSinceEpoch(chatRoom->getLastUpdateTime());
+	mCanSendFiles = !CoreModel::getInstance()->getCore()->getFileTransferServer().empty();
 	auto chatRoomAddress = chatRoom->getPeerAddress();
 	mChatRoomAddress = Utils::coreStringToAppString(chatRoomAddress->asStringUriOnly());
 	if (chatRoom->hasCapability((int)linphone::ChatRoom::Capabilities::Basic)) {
@@ -263,7 +264,7 @@ void ChatCore::setSelf(const QSharedPointer<ChatCore> &me) {
 		    lInfo() << log().arg("Chat message sent in chatroom") << this << mChatModel->getTitle();
 		    QList<QSharedPointer<EventLogCore>> list;
 		    if (eventLog) {
-			    emit CoreModel::getInstance()->messageSent(CoreModel::getInstance()->getCore(), chatRoom, eventLog);
+			    emit CoreModel::getInstance() -> messageSent(CoreModel::getInstance()->getCore(), chatRoom, eventLog);
 		    } else {
 			    lWarning() << log().arg("message sent : event log is null");
 		    }
