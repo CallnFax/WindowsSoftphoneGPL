@@ -60,6 +60,7 @@ public:
 	Q_PROPERTY(bool isSecured READ isSecured WRITE setIsSecured NOTIFY isSecuredChanged)
 	Q_PROPERTY(bool canSendFiles MEMBER mCanSendFiles CONSTANT)
 	Q_PROPERTY(bool isBasic MEMBER mIsBasic CONSTANT)
+	Q_PROPERTY(bool isSmsOnly MEMBER mIsSmsOnly CONSTANT)
 	Q_PROPERTY(QString sendingText READ getSendingText WRITE setSendingText NOTIFY sendingTextChanged)
 	Q_PROPERTY(bool ephemeralEnabled READ isEphemeralEnabled NOTIFY ephemeralEnabledChanged)
 	Q_PROPERTY(
@@ -219,6 +220,7 @@ private:
 	bool mIsSecured = false;
 	bool mCanSendFiles = false; // CallnFax: true if a file server is set
 	bool mIsBasic = false;
+	bool mIsSmsOnly = false;
 	int mEphemeralLifetime = 0;
 	QList<QSharedPointer<ChatMessageContentCore>> mFileList;
 	bool mIsMuted = false;

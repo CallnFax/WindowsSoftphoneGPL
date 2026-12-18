@@ -29,6 +29,7 @@
 #include <QDebug>
 #include <QDirIterator>
 #include <QLibrary>
+#include <QRegularExpression>
 #include <QTest>
 
 DEFINE_ABSTRACT_OBJECT(ToolModel)
@@ -688,6 +689,14 @@ bool ToolModel::isEndToEndEncryptedChatAvailable() {
 	       !defaultAccount->getParams()->getConferenceFactoryUri().empty();
 }
 
+// CallnFax: 7 to 15 digits with or without a leading +, or a name starting with "sms-".
+// CallnFax usernames are always 6 digits.
+bool ToolModel::isSmsAddress(const std::shared_ptr<const linphone::Address> &address) {
+	if (!address) return false;
+	static const QRegularExpression smsSender(QStringLiteral("\\A(\\+?[0-9]{7,15}|sms-.+)\\z"));
+	return smsSender.match(Utils::coreStringToAppString(address->getUsername())).hasMatch();
+}
+
 std::shared_ptr<linphone::ConferenceParams>
 ToolModel::getChatRoomParams(std::shared_ptr<linphone::Call> call, std::shared_ptr<linphone::Address> remoteAddress) {
 	auto core = call ? call->getCore() : CoreModel::getInstance()->getCore();
@@ -717,7 +726,11 @@ ToolModel::getChatRoomParams(std::shared_ptr<linphone::Call> call, std::shared_p
 	auto accountParams = account->getParams();
 	auto sameDomain = remoteAddress && remoteAddress->getDomain() == SettingsModel::getInstance()->getDefaultDomain() &&
 	                  remoteAddress->getDomain() == accountParams->getDomain();
-	if (accountParams->getInstantMessagingEncryptionMandatory() && sameDomain) {
+	if (isSmsAddress(remoteAddress)) {
+		lInfo() << "CallnFax: the other party is an SMS sender, using a plain chat";
+		chatParams->setBackend(linphone::ChatRoom::Backend::Basic);
+		params->setSecurityLevel(linphone::Conference::SecurityLevel::None);
+	} else if (accountParams->getInstantMessagingEncryptionMandatory() && sameDomain) {
 		lInfo() << "Account is in secure mode & domain matches, requesting E2E encryption";
 		chatParams->setBackend(linphone::ChatRoom::Backend::FlexisipChat);
 		params->setSecurityLevel(linphone::Conference::SecurityLevel::EndToEnd);

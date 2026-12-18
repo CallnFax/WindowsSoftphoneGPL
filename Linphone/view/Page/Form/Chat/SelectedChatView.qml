@@ -24,6 +24,8 @@ FocusScope {
     property bool replyingToMessage: false
     property bool editingMessage: false
     property bool backButtonVisible: false
+    // CallnFax: no message box in read-only chats, and in chats with a phone number (incoming SMS only).
+    readonly property bool hideMessageBox: (mainItem.chat?.core.isReadOnly || mainItem.chat?.core.isSmsOnly) ?? false
     property string lastChar
     property AccountGui currentAccount: AppCpp.currentAccount
     property bool showEncryptedInfo: currentAccount && currentAccount.core.limeServerUrl !== "" && currentAccount.core.conferenceFactoryAddress !== ""
@@ -331,12 +333,12 @@ FocusScope {
                 }
                 handle: Rectangle {
                     id: splitViewHandle
-                    visible: !mainItem.chat?.core.isReadOnly || false
+                    visible: !mainItem.hideMessageBox
                     // Hack for keeping handle unvisible in call history chat
                     // (It somehow becomes visible when switching from call history to chat
                     // history even if chat is read only)
                     onVisibleChanged: {
-                        visible = !mainItem.chat?.core.isReadOnly || false
+                        visible = !mainItem.hideMessageBox
                     }
                     enabled: visible
                     implicitHeight: Utils.getSizeWithScreenRatio(8)
@@ -575,14 +577,25 @@ FocusScope {
                             anchors.right: selectedFilesArea.right
                         }
                     }
+                    Text {
+                        Layout.fillWidth: true
+                        Layout.margins: Utils.getSizeWithScreenRatio(18)
+                        visible: mainItem.chat?.core.isSmsOnly || false
+                        horizontalAlignment: Text.AlignHCenter
+                        wrapMode: Text.WordWrap
+                        //: Incoming SMS only. Replies aren't supported.
+                        text: qsTr("callnfax_chat_sms_only_notice")
+                        color: DefaultStyle.main2_500_main
+                        font.pixelSize: Typography.p1.pixelSize
+                    }
                 }
                 ChatDroppableTextArea {
                     id: messageSender
-                    visible: !mainItem.chat?.core.isReadOnly
-                    enabled: !mainItem.chat?.core.isReadOnly
-                    Control.SplitView.preferredHeight: mainItem.chat?.core.isReadOnly ? 0 : height
+                    visible: !mainItem.hideMessageBox
+                    enabled: !mainItem.hideMessageBox
+                    Control.SplitView.preferredHeight: mainItem.hideMessageBox ? 0 : height
                     Control.SplitView.fillHeight: true
-                    Control.SplitView.minimumHeight: mainItem.chat?.core.isReadOnly ? 0 : Utils.getSizeWithScreenRatio(79)
+                    Control.SplitView.minimumHeight: mainItem.hideMessageBox ? 0 : Utils.getSizeWithScreenRatio(79)
                     chat: mainItem.chat
                     selectedFilesCount: contents.count
                     callOngoing: mainItem.call != null
@@ -821,6 +834,10 @@ FocusScope {
                                     Layout.fillWidth: true
                                     Layout.preferredHeight: contentHeight
                                     onChatClicked: (chat) => {
+                                        if (chat.core.isSmsOnly) {
+                                            UtilsCpp.showInformationPopup(qsTr("forward_to_title"), qsTr("callnfax_chat_sms_only_notice"), false)
+                                            return
+                                        }
                                         UtilsCpp.forwardMessageTo(mainItem.chatMessage, chat)
                                         mainItem.chat = chat
                                         detailsPanel.visible = false
@@ -839,6 +856,11 @@ FocusScope {
                                     property var chatForSelectedAddressObj: selectedFriend ? UtilsCpp.getChatForAddress(selectedFriend.core.defaultAddress) : null
                                     property ChatGui chatForAddress: chatForSelectedAddressObj ? chatForSelectedAddressObj.value : null
                                     onChatForAddressChanged: if(chatForAddress) {
+                                        if (chatForAddress.core.isSmsOnly) {
+                                            UtilsCpp.showInformationPopup(qsTr("forward_to_title"), qsTr("callnfax_chat_sms_only_notice"), false)
+                                            selectedFriend = null
+                                            return
+                                        }
                                         UtilsCpp.forwardMessageTo(mainItem.chatMessage, chatForAddress)
                                         mainItem.chat = chatForAddress
                                         detailsPanel.visible = false

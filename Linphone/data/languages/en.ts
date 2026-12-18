@@ -7223,6 +7223,11 @@ To enable them in a commercial project, please contact us.</translation>
 <context>
     <name>SelectedChatView</name>
     <message>
+        <source>callnfax_chat_sms_only_notice</source>
+        <extracomment>Incoming SMS only. Replies aren't supported.</extracomment>
+        <translation>Incoming SMS only. Replies aren't supported.</translation>
+    </message>
+    <message>
         <location filename="../../view/Page/Form/Chat/SelectedChatView.qml" line="776"/>
         <source>chat_forward_search_accessible_name</source>
         <translation>Forward to</translation>

@@ -7345,6 +7345,11 @@ Um sie in einem kommerziellen Projekt zu aktivieren, kontaktieren Sie uns bitte.
 <context>
     <name>SelectedChatView</name>
     <message>
+        <source>callnfax_chat_sms_only_notice</source>
+        <extracomment>Incoming SMS only. Replies aren't supported.</extracomment>
+        <translation>Nur eingehende SMS. Antworten werden nicht unterstützt.</translation>
+    </message>
+    <message>
         <location filename="../../view/Page/Form/Chat/SelectedChatView.qml" line="60"/>
         <source>chat_view_group_call_toast_message</source>
         <translation>Gruppenanruf starten?</translation>

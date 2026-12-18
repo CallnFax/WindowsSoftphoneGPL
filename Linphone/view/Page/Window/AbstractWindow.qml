@@ -217,8 +217,13 @@ ApplicationWindow {
                 addressPopup.open()
 
             } else {
-                displayChatPage(contact.core.defaultAddress)
-                if (addressToCall.length != 0) UtilsCpp.createCall(addressToCall, {'localVideoEnabled':videoEnabled})
+                // CallnFax: use the phone number if the contact has no SIP address
+                var addressToChat = contact.core.defaultAddress.length === 0
+                    ? contact.core.phoneNumbers.length === 0
+                        ? ""
+                        : contact.core.phoneNumbers[0].address
+                    : contact.core.defaultAddress
+                if (addressToChat.length != 0) displayChatPage(addressToChat)
             }
         }
     }

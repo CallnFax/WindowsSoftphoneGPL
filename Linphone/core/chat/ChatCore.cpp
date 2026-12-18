@@ -56,6 +56,7 @@ ChatCore::ChatCore(const std::shared_ptr<linphone::ChatRoom> &chatRoom) : QObjec
 		mParticipantAddress = Utils::coreStringToAppString(chatRoomAddress->asStringUriOnly());
 		mIsGroupChat = false;
 		mIsBasic = true;
+		mIsSmsOnly = ToolModel::isSmsAddress(chatRoomAddress);
 		mConferenceJoined = true;
 	} else {
 		mIsBasic = false;

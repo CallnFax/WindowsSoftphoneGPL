@@ -5806,6 +5806,11 @@ Pour les activer dans un projet commercial, merci de nous contacter.</source>
 <context>
     <name>SelectedChatView</name>
     <message>
+        <source>callnfax_chat_sms_only_notice</source>
+        <extracomment>Incoming SMS only. Replies aren't supported.</extracomment>
+        <translation>Solo SMS entrantes. No se admiten respuestas.</translation>
+    </message>
+    <message>
         <location filename="../../view/Page/Form/Chat/SelectedChatView.qml" line="37"/>
         <source>chat_view_group_call_toast_message</source>
         <translation type="unfinished"></translation>

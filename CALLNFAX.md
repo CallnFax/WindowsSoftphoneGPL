@@ -48,6 +48,7 @@ To see every change made to Linphone, compare the two tags: `git diff 6.2.5 v1.0
 - Links: only web, email and phone links open.
 - Includes Linphone's own fix for a crash while downloading files (commit `b516e15b81`, without its SDK update).
 - One phone account per app. Audio codecs: Opus, PCMU and PCMA.
+- Chats with phone numbers are incoming SMS only: always plain, with a notice instead of the message box.
 
 **Linphone online services**
 - Update checks, log upload, crash upload and other linphone.org addresses are removed or point to CallnFax.

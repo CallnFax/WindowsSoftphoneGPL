@@ -532,7 +532,7 @@ Control.Control {
 						}
                         IconLabelButton {
                             inverseLayout: true
-							visible: !mainItem.chatMessage.core.isRetracted
+							visible: !mainItem.chatMessage.core.isRetracted && !mainItem.chat?.core.isSmsOnly
                             //: Reply
                             text: qsTr("chat_message_reply")
                             icon.source: AppIcons.reply
@@ -600,6 +600,7 @@ Control.Control {
                 }
                 PopupButton {
                     id: emojiButton
+                    visible: !mainItem.chat?.core.isSmsOnly
                     popUpTitle: qsTr("chat_message_react_accessible_name")
                     style: ButtonStyle.noBackground
                     icon.source: AppIcons.smiley
