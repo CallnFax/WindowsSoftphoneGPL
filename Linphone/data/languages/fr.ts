@@ -411,6 +411,41 @@
         <extracomment>&quot;No information&quot;</extracomment>
         <translation>Pas d&apos;information</translation>
     </message>
+    <message>
+        <source>callnfax_update_link_title</source>
+        <extracomment>&quot;Update with a setup link&quot;</extracomment>
+        <translation>Mettre à jour avec un lien de configuration</translation>
+    </message>
+    <message>
+        <source>callnfax_update_link_subtitle</source>
+        <extracomment>&quot;If CallnFax sends you a new setup link for this account, paste it here. Your chats stay on this computer.&quot;</extracomment>
+        <translation>Si CallnFax vous envoie un nouveau lien de configuration pour ce compte, collez-le ici. Vos conversations restent sur cet ordinateur.</translation>
+    </message>
+    <message>
+        <source>callnfax_update_link_button</source>
+        <extracomment>&quot;Update&quot;</extracomment>
+        <translation>Mettre à jour</translation>
+    </message>
+    <message>
+        <source>callnfax_update_link_in_call</source>
+        <extracomment>&quot;Please end your call first. CallnFax reconnects to apply the link.&quot;</extracomment>
+        <translation>Veuillez d'abord terminer votre appel. CallnFax se reconnecte pour appliquer le lien.</translation>
+    </message>
+    <message>
+        <source>callnfax_setup_link_label</source>
+        <extracomment>&quot;Setup link&quot;</extracomment>
+        <translation>Lien de configuration</translation>
+    </message>
+    <message>
+        <source>callnfax_setup_link_missing</source>
+        <extracomment>&quot;Please paste your setup link.&quot;</extracomment>
+        <translation>Veuillez coller votre lien de configuration.</translation>
+    </message>
+    <message>
+        <source>callnfax_setup_link_invalid</source>
+        <extracomment>&quot;This link isn't a CallnFax setup link.&quot;</extracomment>
+        <translation>Ce lien n'est pas un lien de configuration CallnFax.</translation>
+    </message>
 </context>
 <context>
     <name>AccountSettingsPage</name>

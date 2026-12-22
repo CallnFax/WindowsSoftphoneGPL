@@ -411,6 +411,41 @@
         <source>manage_account_voicemail_title</source>
         <translation>Anrufbeantworter</translation>
     </message>
+    <message>
+        <source>callnfax_update_link_title</source>
+        <extracomment>&quot;Update with a setup link&quot;</extracomment>
+        <translation>Mit Einrichtungslink aktualisieren</translation>
+    </message>
+    <message>
+        <source>callnfax_update_link_subtitle</source>
+        <extracomment>&quot;If CallnFax sends you a new setup link for this account, paste it here. Your chats stay on this computer.&quot;</extracomment>
+        <translation>Wenn CallnFax Ihnen einen neuen Einrichtungslink für dieses Konto sendet, fügen Sie ihn hier ein. Ihre Chats bleiben auf diesem Computer.</translation>
+    </message>
+    <message>
+        <source>callnfax_update_link_button</source>
+        <extracomment>&quot;Update&quot;</extracomment>
+        <translation>Aktualisieren</translation>
+    </message>
+    <message>
+        <source>callnfax_update_link_in_call</source>
+        <extracomment>&quot;Please end your call first. CallnFax reconnects to apply the link.&quot;</extracomment>
+        <translation>Bitte beenden Sie zuerst Ihren Anruf. CallnFax verbindet sich neu, um den Link anzuwenden.</translation>
+    </message>
+    <message>
+        <source>callnfax_setup_link_label</source>
+        <extracomment>&quot;Setup link&quot;</extracomment>
+        <translation>Einrichtungslink</translation>
+    </message>
+    <message>
+        <source>callnfax_setup_link_missing</source>
+        <extracomment>&quot;Please paste your setup link.&quot;</extracomment>
+        <translation>Bitte fügen Sie Ihren Einrichtungslink ein.</translation>
+    </message>
+    <message>
+        <source>callnfax_setup_link_invalid</source>
+        <extracomment>&quot;This link isn't a CallnFax setup link.&quot;</extracomment>
+        <translation>Dieser Link ist kein CallnFax-Einrichtungslink.</translation>
+    </message>
 </context>
 <context>
     <name>AccountSettingsPage</name>

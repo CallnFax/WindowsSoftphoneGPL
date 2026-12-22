@@ -14,18 +14,13 @@ LoginLayout {
 	signal goToRegister()
 	property bool showBackButton: false
 
-	// CallnFax: accounts are set up only with a setup link from the CallnFax Account Manager.
-	// Accepted: https://dat.cnfax.info/… and https://<space>.dat.cnfax.info/… (one sub-domain level only, for custom Flexisip spaces).
-	// Nothing may follow the host name except a path, so "dat.cnfax.info.example.com" or "dat.cnfax.info@x" fail.
-	function isCallnFaxSetupLink(link) {
-		return /^https:\/\/([a-z0-9]([a-z0-9-]{0,61}[a-z0-9])?\.)?dat\.cnfax\.info(\/\S*)?$/i.test(link)
-	}
+	// CallnFax: accounts are set up only with a setup link from the CallnFax Account Manager, see utils.js.
 	// Returns the message to show, or "" when the link can be applied
 	function setupLinkProblem(link) {
 		//: "Please paste your setup link."
 		if (link.length === 0) return qsTr("callnfax_setup_link_missing")
 		//: "This link isn't a CallnFax setup link."
-		if (!isCallnFaxSetupLink(link)) return qsTr("callnfax_setup_link_invalid")
+		if (!Utils.isCallnFaxSetupLink(link)) return qsTr("callnfax_setup_link_invalid")
 		return ""
 	}
 

@@ -40,6 +40,7 @@ To see every change made to Linphone, compare the two tags: `git diff 6.2.5 v1.0
   password is kept only in Windows Credential Manager.
 - The phone account is set up with a setup link from CallnFax only. Manual sign-in and Linphone account creation are hidden.
 - A setup link that fails is forgotten straight away.
+- A signed-in app can apply a new setup link: "Update with a setup link" in the account settings.
 
 **Security and calls**
 - TLS and SRTP are built in and required. Their settings are hidden.

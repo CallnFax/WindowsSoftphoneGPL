@@ -343,6 +343,41 @@
         <source>manage_account_voicemail_title</source>
         <translation>Buzón de voz</translation>
     </message>
+    <message>
+        <source>callnfax_update_link_title</source>
+        <extracomment>&quot;Update with a setup link&quot;</extracomment>
+        <translation>Actualizar con un enlace de configuración</translation>
+    </message>
+    <message>
+        <source>callnfax_update_link_subtitle</source>
+        <extracomment>&quot;If CallnFax sends you a new setup link for this account, paste it here. Your chats stay on this computer.&quot;</extracomment>
+        <translation>Si CallnFax le envía un nuevo enlace de configuración para esta cuenta, péguelo aquí. Sus chats permanecen en este equipo.</translation>
+    </message>
+    <message>
+        <source>callnfax_update_link_button</source>
+        <extracomment>&quot;Update&quot;</extracomment>
+        <translation>Actualizar</translation>
+    </message>
+    <message>
+        <source>callnfax_update_link_in_call</source>
+        <extracomment>&quot;Please end your call first. CallnFax reconnects to apply the link.&quot;</extracomment>
+        <translation>Termine primero su llamada. CallnFax se vuelve a conectar para aplicar el enlace.</translation>
+    </message>
+    <message>
+        <source>callnfax_setup_link_label</source>
+        <extracomment>&quot;Setup link&quot;</extracomment>
+        <translation>Enlace de configuración</translation>
+    </message>
+    <message>
+        <source>callnfax_setup_link_missing</source>
+        <extracomment>&quot;Please paste your setup link.&quot;</extracomment>
+        <translation>Pegue su enlace de configuración.</translation>
+    </message>
+    <message>
+        <source>callnfax_setup_link_invalid</source>
+        <extracomment>&quot;This link isn't a CallnFax setup link.&quot;</extracomment>
+        <translation>Este enlace no es un enlace de configuración de CallnFax.</translation>
+    </message>
 </context>
 <context>
     <name>AccountSettingsPage</name>

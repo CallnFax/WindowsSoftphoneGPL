@@ -21,6 +21,14 @@ AbstractSettingsLayout {
             //: Éditer les informations de votre compte.
             subTitle: qsTr("manage_account_details_subtitle"),
 			contentComponent: accountParametersComponent
+		},
+		// CallnFax: a signed-in app can apply a new setup link
+		{
+			//: "Update with a setup link"
+			title: qsTr("callnfax_update_link_title"),
+			//: "If CallnFax sends you a new setup link for this account, paste it here. Your chats stay on this computer."
+			subTitle: qsTr("callnfax_update_link_subtitle"),
+			contentComponent: setupLinkComponent
 		}
 	].concat(callForwardingSettingsUrl.length > 0 ? [
 		{
@@ -312,6 +320,65 @@ AbstractSettingsLayout {
 		}
 	}
 
+
+	// CallnFax: update with a setup link
+	//////////////////////////
+
+	Component {
+		id: setupLinkComponent
+		ColumnLayout {
+			spacing: Utils.getSizeWithScreenRatio(10)
+			CallProxy {
+				id: callProxy
+				sourceModel: AppCpp.calls
+			}
+			FormItemLayout {
+				//: "Setup link"
+				label: qsTr("callnfax_setup_link_label")
+				Layout.fillWidth: true
+				contentItem: TextField {
+					id: setupLinkEdit
+					width: parent.width
+					placeholderText: "https://dat.cnfax.info/…"
+					Accessible.name: qsTr("callnfax_setup_link_label")
+					onTextChanged: setupLinkError.text = ""
+					Keys.onReturnPressed: setupLinkButton.apply()
+					Keys.onEnterPressed: setupLinkButton.apply()
+				}
+			}
+			Text {
+				id: setupLinkError
+				Layout.fillWidth: true
+				visible: text.length > 0
+				wrapMode: Text.WordWrap
+				color: DefaultStyle.danger_500_main
+				font: Typography.p2
+				Accessible.role: Accessible.AlertMessage
+				Accessible.name: text
+			}
+			MediumButton {
+				id: setupLinkButton
+				Layout.alignment: Qt.AlignRight
+				style: ButtonStyle.main
+				//: "Update"
+				text: qsTr("callnfax_update_link_button")
+				function apply() {
+					var link = setupLinkEdit.text.trim()
+					//: "Please paste your setup link."
+					if (link.length === 0) setupLinkError.text = qsTr("callnfax_setup_link_missing")
+					//: "This link isn't a CallnFax setup link."
+					else if (!Utils.isCallnFaxSetupLink(link)) setupLinkError.text = qsTr("callnfax_setup_link_invalid")
+					//: "Please end your call first. CallnFax reconnects to apply the link."
+					else if (callProxy.haveCall) setupLinkError.text = qsTr("callnfax_update_link_in_call")
+					else {
+						console.info("[CallnFax] Updating the account with a CallnFax setup link")
+						UtilsCpp.useFetchConfig(link) // asks for confirmation, then restarts the core
+					}
+				}
+				onClicked: apply()
+			}
+		}
+	}
 
 	// Account devices
 	//////////////////////////

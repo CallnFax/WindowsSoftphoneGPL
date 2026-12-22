@@ -910,6 +910,15 @@ function codepointFromFilename(filename) {
 
 // -----------------------------------------------------------------------------
 
+// CallnFax: the only setup links the app applies, on the sign-in page and in the account settings.
+// Accepted: https://dat.cnfax.info/… and https://<space>.dat.cnfax.info/… (one sub-domain level only, for custom Flexisip spaces).
+// Nothing may follow the host name except a path, so "dat.cnfax.info.example.com" or "dat.cnfax.info@x" fail.
+function isCallnFaxSetupLink(link) {
+	return /^https:\/\/([a-z0-9]([a-z0-9-]{0,61}[a-z0-9])?\.)?dat\.cnfax\.info(\/\S*)?$/i.test(link)
+}
+
+// -----------------------------------------------------------------------------
+
 function getSizeWithScreenRatio(size){
 	return (size == 0)
     ? 0
