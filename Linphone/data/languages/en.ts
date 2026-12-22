@@ -427,6 +427,16 @@
         <translation>Update</translation>
     </message>
     <message>
+        <source>callnfax_update_link_confirm_title</source>
+        <extracomment>&quot;Update CallnFax with this link?&quot;</extracomment>
+        <translation>Update CallnFax with this link?</translation>
+    </message>
+    <message>
+        <source>callnfax_update_link_confirm_text</source>
+        <extracomment>&quot;CallnFax will reconnect, which takes a few seconds.&quot;</extracomment>
+        <translation>CallnFax will reconnect, which takes a few seconds.</translation>
+    </message>
+    <message>
         <source>callnfax_update_link_in_call</source>
         <extracomment>&quot;Please end your call first. CallnFax reconnects to apply the link.&quot;</extracomment>
         <translation>Please end your call first. CallnFax reconnects to apply the link.</translation>

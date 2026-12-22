@@ -362,17 +362,33 @@ AbstractSettingsLayout {
 				style: ButtonStyle.main
 				//: "Update"
 				text: qsTr("callnfax_update_link_button")
+				// Applying a link restarts the core, which ends calls. The number of calls is used here, because
+				// haveCall stays false during the first call (CallList updates it before adding that call).
+				function refusedDuringCall() {
+					if (callProxy.count === 0) return false
+					//: "Please end your call first. CallnFax reconnects to apply the link."
+					setupLinkError.text = qsTr("callnfax_update_link_in_call")
+					return true
+				}
 				function apply() {
 					var link = setupLinkEdit.text.trim()
 					//: "Please paste your setup link."
 					if (link.length === 0) setupLinkError.text = qsTr("callnfax_setup_link_missing")
 					//: "This link isn't a CallnFax setup link."
 					else if (!Utils.isCallnFaxSetupLink(link)) setupLinkError.text = qsTr("callnfax_setup_link_invalid")
-					//: "Please end your call first. CallnFax reconnects to apply the link."
-					else if (callProxy.haveCall) setupLinkError.text = qsTr("callnfax_update_link_in_call")
-					else {
-						console.info("[CallnFax] Updating the account with a CallnFax setup link")
-						UtilsCpp.useFetchConfig(link) // asks for confirmation, then restarts the core
+					else if (!refusedDuringCall()) {
+						UtilsCpp.getMainWindow().showConfirmationLambdaPopup(
+							//: "Update CallnFax with this link?"
+							qsTr("callnfax_update_link_confirm_title"),
+							//: "CallnFax will reconnect, which takes a few seconds."
+							qsTr("callnfax_update_link_confirm_text"),
+							"",
+							function (confirmed) {
+								if (!confirmed || refusedDuringCall()) return // a call may have started meanwhile
+								console.info("[CallnFax] Updating the account with a CallnFax setup link")
+								UtilsCpp.useFetchConfig(link) // the app's existing remote provisioning
+							}
+						)
 					}
 				}
 				onClicked: apply()

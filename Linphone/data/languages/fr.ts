@@ -427,6 +427,16 @@
         <translation>Mettre à jour</translation>
     </message>
     <message>
+        <source>callnfax_update_link_confirm_title</source>
+        <extracomment>&quot;Update CallnFax with this link?&quot;</extracomment>
+        <translation>Mettre à jour CallnFax avec ce lien ?</translation>
+    </message>
+    <message>
+        <source>callnfax_update_link_confirm_text</source>
+        <extracomment>&quot;CallnFax will reconnect, which takes a few seconds.&quot;</extracomment>
+        <translation>CallnFax va se reconnecter, ce qui prend quelques secondes.</translation>
+    </message>
+    <message>
         <source>callnfax_update_link_in_call</source>
         <extracomment>&quot;Please end your call first. CallnFax reconnects to apply the link.&quot;</extracomment>
         <translation>Veuillez d'abord terminer votre appel. CallnFax se reconnecte pour appliquer le lien.</translation>
