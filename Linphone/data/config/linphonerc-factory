@@ -57,6 +57,8 @@ sip_port=-2
 sip_tcp_port=-2
 sip_tls_port=-2
 rls_uri=
+# CallnFax: never accept early media on incoming calls (0 is also the built-in default)
+incoming_calls_early_media=0
 
 [sound]
 #remove this property for any application that is not Linphone public version itself
@@ -66,6 +68,8 @@ ec_filter=MSWebRTCAEC
 echocancellation=1
 
 [ui]
+# CallnFax: generic name in the SIP User-Agent; without it the app sends the name of the computer
+device_name=Windows
 assistant_supports_phone_numbers/readonly=0
 use_qrcode=0
 theme_main_color=callnfax
