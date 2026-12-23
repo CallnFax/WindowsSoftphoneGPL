@@ -5,7 +5,7 @@ CallnFax for Windows is the CallnFax softphone. It is a modified version of
 
 | | |
 |---|---|
-| CallnFax version | 1.0.0 (git tag `v1.0.0`) |
+| CallnFax version | 1.0.1 (git tag `v1.0.1`) |
 | Based on | Linphone Desktop 6.2.5 (git tag `6.2.5`), Linphone SDK 5.5.42 |
 | Licence | GNU General Public License v3, see [LICENSE.txt](LICENSE.txt) |
 | Source code | <https://github.com/CallnFax/WindowsSoftphoneGPL> |
@@ -15,18 +15,33 @@ Linphone is copyright Belledonne Communications. CallnFax's changes are copyrigh
 released under the same licence. The original licence and copyright notices are kept. CallnFax is not
 affiliated with or endorsed by Belledonne Communications.
 
-## Where to get the source of version 1.0.0
+## Where to get the source of version 1.0.1
 
-- **Git:** tag `v1.0.0` of the repository above. The Linphone SDK and the other libraries are git submodules.
-- **One file:** `CallnFax-1.0.0-source.tar.gz` on the
-  [v1.0.0 release page](https://github.com/CallnFax/WindowsSoftphoneGPL/releases/tag/v1.0.0). It holds the
+- **Git:** tag `v1.0.1` of the repository above. The Linphone SDK and the other libraries are git submodules.
+- **One file:** `CallnFax-1.0.1-source.tar.gz` on the
+  [v1.0.1 release page](https://github.com/CallnFax/WindowsSoftphoneGPL/releases/tag/v1.0.1). It holds the
   app and every submodule at the exact commit used, without git history. Left out are 2,107 files that the
   libraries themselves exclude from source archives: barcode test images, git settings, old draft documents
   and one Opus maintenance script. None of them is needed for the build.
-- **Downloaded parts:** `CallnFax-1.0.0-third-party-downloads.tar.gz` on the same page holds our own copies of
-  the six parts that the build downloads, see "Downloaded during the build" below.
+- **Downloaded parts:** these are the same as in 1.0.0. `CallnFax-1.0.0-third-party-downloads.tar.gz` on the
+  [v1.0.0 release page](https://github.com/CallnFax/WindowsSoftphoneGPL/releases/tag/v1.0.0) holds our own copies
+  of the six parts that the build downloads, see "Downloaded during the build" below.
 
-To see every change made to Linphone, compare the two tags: `git diff 6.2.5 v1.0.0`.
+To see every change made to Linphone, compare the two tags: `git diff 6.2.5 v1.0.1`.
+
+## New in version 1.0.1
+
+- Fixed: the app could close while it was downloading a file (Linphone's own fix).
+- Fixed: with some graphics cards, the window went black after it was maximized.
+- Fixed: "Run CallnFax" at the end of the installation started the app as administrator.
+- Safer files and links: see "Security and calls" below. Attachments work when our server has set a file server.
+- Names and messages from other people are always shown as plain text, also in Windows notifications.
+- Chats with phone numbers are incoming SMS only.
+- "Update with a setup link" in the account settings. It asks first and is refused during a call.
+- The app no longer sends the name of the computer to the server.
+- The installer no longer contains debug files, so it is about half the size.
+
+Changes from 1.0.0: `git diff v1.0.0 v1.0.1`.
 
 ## What CallnFax changed
 
@@ -72,7 +87,7 @@ You need 64-bit Windows 10 or 11 and about 30 GB of free space. The scripts expe
 
 1. Get the source:
    ```powershell
-   git -c core.longpaths=true clone --branch v1.0.0 --recurse-submodules https://github.com/CallnFax/WindowsSoftphoneGPL.git C:\src\callnfax-desktop
+   git -c core.longpaths=true clone --branch v1.0.1 --recurse-submodules https://github.com/CallnFax/WindowsSoftphoneGPL.git C:\src\callnfax-desktop
    ```
 2. Install the build tools (Visual Studio 2022 with C++, CMake 3.31, MSYS2, Qt 6.10.3). Read the script first; it installs software:
    ```powershell
@@ -91,7 +106,7 @@ The installer is written to `build-desktop\OUTPUT\Packages\`.
 
 Always give `-Stage configure` or `-Stage build`. Without it, the script starts over from plain Linphone 6.2.5.
 
-**Starting from the source archive instead of git:** unpack `CallnFax-1.0.0-source.tar.gz` and rename the folder
+**Starting from the source archive instead of git:** unpack `CallnFax-1.0.1-source.tar.gz` and rename the folder
 to `C:\src\callnfax-desktop`. Do step 2. The Linphone SDK and Crashpad build tools expect git folders, so then
 run this once, in the same PowerShell window you use for steps 3 and 4:
 
