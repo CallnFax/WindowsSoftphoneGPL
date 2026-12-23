@@ -2942,7 +2942,7 @@ Only your correspondent can decrypt them.</translation>
         <extracomment>Messages are not end to end encrypted, 
  make sure you don&apos;t share any sensitive information !</extracomment>
         <translation>Messages are not end to end encrypted, 
- may sure you don&apos;t share any sensitive information !</translation>
+ make sure you don&apos;t share any sensitive information !</translation>
     </message>
     <message>
         <location filename="../../view/Control/Display/Chat/ChatMessagesListView.qml" line="289"/>

@@ -2528,7 +2528,7 @@ Error</extracomment>
         <location filename="../../view/Control/Display/Chat/ChatMessagesListView.qml" line="176"/>
         <source>chat_message_list_not_encrypted_header_message</source>
         <extracomment>Messages are not end to end encrypted, 
- may sure you don&apos;t share any sensitive information !</extracomment>
+ make sure you don&apos;t share any sensitive information !</extracomment>
         <translation type="unfinished"></translation>
     </message>
     <message>

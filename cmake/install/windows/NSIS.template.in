@@ -607,7 +607,13 @@ FunctionEnd
 @CPACK_NSIS_INSTALLER_MUI_ICON_CODE@
 @CPACK_NSIS_INSTALLER_ICON_CODE@
 @CPACK_NSIS_INSTALLER_MUI_COMPONENTS_DESC@
-@CPACK_NSIS_INSTALLER_MUI_FINISHPAGE_RUN_CODE@
+; CallnFax: the installer runs as administrator, and so would an app that it starts directly. Then Windows blocks
+; dragging files into the app, and files opened from a chat would get administrator rights. Explorer starts it as the user.
+!define MUI_FINISHPAGE_RUN
+!define MUI_FINISHPAGE_RUN_FUNCTION StartAppAsUser
+Function StartAppAsUser
+  Exec '"$WINDIR\explorer.exe" "$INSTDIR\@CPACK_NSIS_EXECUTABLES_DIRECTORY@\@CPACK_NSIS_MUI_FINISHPAGE_RUN@"'
+FunctionEnd
 
 ;--------------------------------
 ;Pages
