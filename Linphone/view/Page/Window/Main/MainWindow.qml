@@ -20,20 +20,8 @@ AbstractWindow {
         initialHeight = height
     }
 
-	// CallnFax: Windows paints a new window white until the app draws its first frame. Keep the window
-	// fully transparent until that first (navy) frame is drawn, so there is no white flash (display only).
-	property bool callnfaxWindowPainted: false
-	opacity: callnfaxWindowPainted ? 1 : 0
-	onFrameSwapped: if (!callnfaxWindowPainted) {
-		callnfaxWindowPainted = true
-		requestUpdate()
-	}
-	Timer {
-		// display-only fallback: never keep the window invisible longer than this
-		interval: 1500
-		running: mainWindow.visible && !mainWindow.callnfaxWindowPainted
-		onTriggered: mainWindow.callnfaxWindowPainted = true
-	}
+	// CallnFax: don't hide this window with opacity until its first frame. With NVIDIA graphics, a window that was
+	// transparent at the start stays black or shows an old picture after it is maximized.
 	// CallnFax: navy (splash colour) until the first screen is in place, so start-up never flashes white
 	property bool callnfaxFirstPageShown: false
 	color: callnfaxFirstPageShown ? DefaultStyle.grey_0 : "#002356"
